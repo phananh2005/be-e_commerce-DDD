@@ -25,6 +25,7 @@ import org.springframework.data.elasticsearch.core.query.Criteria;
 import org.springframework.data.elasticsearch.core.query.CriteriaQuery;
 import co.elastic.clients.elasticsearch._types.query_dsl.BoolQuery;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
+import co.elastic.clients.elasticsearch._types.query_dsl.TextQueryType;
 import co.elastic.clients.json.JsonData;
 import org.springframework.data.elasticsearch.client.elc.NativeQuery;
 import org.springframework.stereotype.Service;
@@ -59,19 +60,31 @@ public class CustomerProductServiceImpl implements CustomerProductService {
 
         if (!StringUtils.isBlank(request.getKeyword())) {
             String kw = request.getKeyword().trim();
-            Query multiMatch = Query.of(q -> q.multiMatch(m -> m
+            // Khớp cả từ, cho phép gõ sai chính tả (từ >= 4 ký tự: 1 lỗi, >= 7 ký tự: 2 lỗi)
+            Query fuzzyMatch = Query.of(q -> q.multiMatch(m -> m
                     .query(kw)
                     .fields(java.util.Arrays.asList(
-                            "name^6", 
-                            "name.unaccent^5", 
-                            "name.english^4", 
-                            "description^3", 
-                            "description.unaccent^2", 
+                            "name^6",
+                            "name.unaccent^5",
+                            "name.english^4",
+                            "description^3",
+                            "description.unaccent^2",
                             "description.english^1"
                     ))
-                    .fuzziness("AUTO")
+                    .fuzziness("AUTO:4,7")
+                    .prefixLength(1)
             ));
-            boolBuilder.must(multiMatch);
+            // Khớp tiền tố từ cuối cùng khi đang gõ dở: "sam" / "sám" -> "Samsung"
+            Query prefixMatch = Query.of(q -> q.multiMatch(m -> m
+                    .query(kw)
+                    .type(TextQueryType.BoolPrefix)
+                    .fields(java.util.Arrays.asList("name^6", "name.unaccent^5"))
+            ));
+            boolBuilder.must(Query.of(q -> q.bool(b -> b
+                    .should(fuzzyMatch)
+                    .should(prefixMatch)
+                    .minimumShouldMatch("1")
+            )));
         }
 
         if (request.getCategoryId() != null) {

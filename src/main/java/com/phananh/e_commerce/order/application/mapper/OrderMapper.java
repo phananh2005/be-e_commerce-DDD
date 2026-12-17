@@ -76,8 +76,10 @@ public interface OrderMapper {
                 order.getStatus().toString().equals("RETURNED"));
     }
 
-    default OrderPreviewDetailResponse.Item toOrderPreviewItem(ProductInfoResponse productInfo) {
+    default OrderPreviewDetailResponse.Item toOrderPreviewItem(ProductInfoResponse productInfo, Integer quantity) {
         return OrderPreviewDetailResponse.Item.builder()
+                .quantity(quantity)
+                .price(productInfo.getVariantPrice())
                 .skuCode(productInfo.getVariantSkuCode())
                 .productUuid(productInfo.getProductUuid())
                 .productName(productInfo.getProductName())

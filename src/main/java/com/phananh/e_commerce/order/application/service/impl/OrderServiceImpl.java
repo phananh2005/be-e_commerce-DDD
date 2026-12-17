@@ -157,7 +157,7 @@ public class OrderServiceImpl implements OrderService {
             BigDecimal line = productInfo.getVariantPrice().multiply(BigDecimal.valueOf(req.getQuantity()));
             total = total.add(line);
 
-            items.add(orderMapper.toOrderPreviewItem(productInfo));
+            items.add(orderMapper.toOrderPreviewItem(productInfo, req.getQuantity()));
         }
 
         OrderPreviewDetailResponse response = orderMapper.toOrderPreviewDetailResponse(userInfo);

@@ -1,0 +1,1344 @@
+{
+  "categories": [
+    {
+      "name": "Điện thoại",
+      "description": "Điện thoại thông minh chính hãng từ các thương hiệu hàng đầu.",
+      "imageUrl": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp"
+    },
+    {
+      "name": "Laptop",
+      "description": "Laptop học tập, văn phòng và đồ họa, hiệu năng ổn định.",
+      "imageUrl": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp"
+    },
+    {
+      "name": "Máy tính bảng",
+      "description": "Máy tính bảng màn hình lớn cho giải trí và làm việc.",
+      "imageUrl": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/thumbnail.webp"
+    },
+    {
+      "name": "Âm thanh",
+      "description": "Tai nghe, loa thông minh với chất âm sống động.",
+      "imageUrl": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp"
+    },
+    {
+      "name": "Đồng hồ thông minh",
+      "description": "Theo dõi sức khỏe, luyện tập và thông báo trên cổ tay.",
+      "imageUrl": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp"
+    },
+    {
+      "name": "Phụ kiện",
+      "description": "Sạc, ốp lưng, gậy chụp ảnh và phụ kiện công nghệ.",
+      "imageUrl": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp"
+    }
+  ],
+  "brands": [
+    {
+      "name": "Apple",
+      "description": "Thương hiệu công nghệ Mỹ với hệ sinh thái iPhone, iPad, Mac."
+    },
+    {
+      "name": "Samsung",
+      "description": "Tập đoàn điện tử Hàn Quốc, dẫn đầu thị trường smartphone Android."
+    },
+    {
+      "name": "OPPO",
+      "description": "Thương hiệu smartphone nổi bật với camera và sạc nhanh."
+    },
+    {
+      "name": "Realme",
+      "description": "Smartphone cấu hình tốt trong tầm giá cho người trẻ."
+    },
+    {
+      "name": "vivo",
+      "description": "Smartphone thiết kế mỏng nhẹ, camera selfie ấn tượng."
+    },
+    {
+      "name": "ASUS",
+      "description": "Thương hiệu laptop Đài Loan với nhiều dòng sáng tạo."
+    },
+    {
+      "name": "Huawei",
+      "description": "Tập đoàn công nghệ với laptop và thiết bị thông minh cao cấp."
+    },
+    {
+      "name": "Lenovo",
+      "description": "Nhà sản xuất PC lớn với các dòng ThinkPad, Yoga."
+    },
+    {
+      "name": "Dell",
+      "description": "Thương hiệu laptop bền bỉ, nổi tiếng với dòng XPS."
+    },
+    {
+      "name": "Amazon",
+      "description": "Thiết bị nhà thông minh tích hợp trợ lý ảo Alexa."
+    },
+    {
+      "name": "Beats",
+      "description": "Thương hiệu âm thanh thuộc Apple, chất âm mạnh mẽ."
+    },
+    {
+      "name": "TechGear",
+      "description": "Phụ kiện chụp ảnh và quay phim giá tốt."
+    },
+    {
+      "name": "GadgetMaster",
+      "description": "Phụ kiện tiện ích cho điện thoại."
+    },
+    {
+      "name": "SnapTech",
+      "description": "Phụ kiện chụp ảnh nhỏ gọn."
+    },
+    {
+      "name": "ProVision",
+      "description": "Thiết bị hỗ trợ quay phim chuyên nghiệp."
+    }
+  ],
+  "products": [
+    {
+      "name": "iPhone 5s",
+      "brand": "Apple",
+      "category": "Điện thoại",
+      "description": "iPhone màn hình 4 inch nhỏ gọn, cảm biến vân tay Touch ID, phù hợp làm máy phụ.",
+      "status": "INACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-5s/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "32GB"
+          },
+          "price": 4990000,
+          "stock": 69
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "32GB"
+          },
+          "price": 4990000,
+          "stock": 87
+        }
+      ]
+    },
+    {
+      "name": "iPhone 6",
+      "brand": "Apple",
+      "category": "Điện thoại",
+      "description": "Thiết kế bo cong mỏng nhẹ, màn hình Retina 4.7 inch, chip A8 mượt mà.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-6/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "32GB"
+          },
+          "price": 7490000,
+          "stock": 18
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "64GB"
+          },
+          "price": 8490000,
+          "stock": 119
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Vàng",
+            "Dung lượng": "32GB"
+          },
+          "price": 7490000,
+          "stock": 76
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Vàng",
+            "Dung lượng": "64GB"
+          },
+          "price": 8490000,
+          "stock": 78
+        }
+      ]
+    },
+    {
+      "name": "iPhone 13 Pro",
+      "brand": "Apple",
+      "category": "Điện thoại",
+      "description": "Màn hình ProMotion 120Hz, chip A15 Bionic, cụm 3 camera chụp đêm xuất sắc.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Xanh Sierra",
+            "Dung lượng": "128GB"
+          },
+          "price": 27490000,
+          "stock": 98
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh Sierra",
+            "Dung lượng": "256GB"
+          },
+          "price": 30490000,
+          "stock": 67
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh Sierra",
+            "Dung lượng": "512GB"
+          },
+          "price": 34490000,
+          "stock": 80
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "128GB"
+          },
+          "price": 27490000,
+          "stock": 5
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "256GB"
+          },
+          "price": 30490000,
+          "stock": 19
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "512GB"
+          },
+          "price": 34490000,
+          "stock": 17
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Vàng",
+            "Dung lượng": "128GB"
+          },
+          "price": 27490000,
+          "stock": 109
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Vàng",
+            "Dung lượng": "256GB"
+          },
+          "price": 30490000,
+          "stock": 67
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Vàng",
+            "Dung lượng": "512GB"
+          },
+          "price": 34490000,
+          "stock": 31
+        }
+      ]
+    },
+    {
+      "name": "iPhone X",
+      "brand": "Apple",
+      "category": "Điện thoại",
+      "description": "Màn hình OLED tràn viền, Face ID, camera kép hỗ trợ chụp chân dung.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "64GB"
+          },
+          "price": 22490000,
+          "stock": 49
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "256GB"
+          },
+          "price": 24990000,
+          "stock": 50
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "64GB"
+          },
+          "price": 22490000,
+          "stock": 100
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "256GB"
+          },
+          "price": 24990000,
+          "stock": 14
+        }
+      ]
+    },
+    {
+      "name": "OPPO A57",
+      "brand": "OPPO",
+      "category": "Điện thoại",
+      "description": "Pin lớn, sạc nhanh 33W, thiết kế trẻ trung cho nhu cầu hằng ngày.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-a57/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "64GB"
+          },
+          "price": 6190000,
+          "stock": 16
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "128GB"
+          },
+          "price": 6690000,
+          "stock": 42
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "64GB"
+          },
+          "price": 6190000,
+          "stock": 23
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "128GB"
+          },
+          "price": 6690000,
+          "stock": 95
+        }
+      ]
+    },
+    {
+      "name": "OPPO F19 Pro+",
+      "brand": "OPPO",
+      "category": "Điện thoại",
+      "description": "Kết nối 5G, camera 48MP chụp đêm tốt, sạc siêu nhanh 50W.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "128GB"
+          },
+          "price": 9990000,
+          "stock": 44
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "256GB"
+          },
+          "price": 11490000,
+          "stock": 0
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "128GB"
+          },
+          "price": 9990000,
+          "stock": 51
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc",
+            "Dung lượng": "256GB"
+          },
+          "price": 11490000,
+          "stock": 16
+        }
+      ]
+    },
+    {
+      "name": "OPPO K1",
+      "brand": "OPPO",
+      "category": "Điện thoại",
+      "description": "Màn hình AMOLED với vân tay dưới màn hình, camera kép 25MP.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/3.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/oppo-k1/4.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đỏ",
+            "Dung lượng": "64GB"
+          },
+          "price": 7490000,
+          "stock": 79
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "64GB"
+          },
+          "price": 7490000,
+          "stock": 116
+        }
+      ]
+    },
+    {
+      "name": "Realme C35",
+      "brand": "Realme",
+      "category": "Điện thoại",
+      "description": "Màn hình 6.6 inch, pin 5000mAh, camera 50MP trong tầm giá phổ thông.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "64GB"
+          },
+          "price": 3690000,
+          "stock": 69
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "128GB"
+          },
+          "price": 4190000,
+          "stock": 115
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "64GB"
+          },
+          "price": 3690000,
+          "stock": 67
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "128GB"
+          },
+          "price": 4190000,
+          "stock": 72
+        }
+      ]
+    },
+    {
+      "name": "Realme X",
+      "brand": "Realme",
+      "category": "Điện thoại",
+      "description": "Camera selfie thò thụt, màn hình tràn viền không khuyết điểm.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/realme-x/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-x/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-x/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-x/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Trắng",
+            "Dung lượng": "128GB"
+          },
+          "price": 7490000,
+          "stock": 58
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "128GB"
+          },
+          "price": 7490000,
+          "stock": 66
+        }
+      ]
+    },
+    {
+      "name": "Realme XT",
+      "brand": "Realme",
+      "category": "Điện thoại",
+      "description": "Camera chính 64MP, 4 camera sau linh hoạt, sạc nhanh VOOC.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Trắng",
+            "Dung lượng": "64GB"
+          },
+          "price": 8690000,
+          "stock": 108
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Trắng",
+            "Dung lượng": "128GB"
+          },
+          "price": 9690000,
+          "stock": 0
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "64GB"
+          },
+          "price": 8690000,
+          "stock": 21
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "128GB"
+          },
+          "price": 9690000,
+          "stock": 95
+        }
+      ]
+    },
+    {
+      "name": "Samsung Galaxy S7",
+      "brand": "Samsung",
+      "category": "Điện thoại",
+      "description": "Kháng nước IP68, màn hình Super AMOLED sắc nét.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s7/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "32GB"
+          },
+          "price": 7490000,
+          "stock": 90
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Vàng",
+            "Dung lượng": "32GB"
+          },
+          "price": 7490000,
+          "stock": 84
+        }
+      ]
+    },
+    {
+      "name": "Samsung Galaxy S8",
+      "brand": "Samsung",
+      "category": "Điện thoại",
+      "description": "Màn hình vô cực Infinity Display, thiết kế cong sang trọng.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "64GB"
+          },
+          "price": 12490000,
+          "stock": 23
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "64GB"
+          },
+          "price": 12490000,
+          "stock": 34
+        }
+      ]
+    },
+    {
+      "name": "Samsung Galaxy S10",
+      "brand": "Samsung",
+      "category": "Điện thoại",
+      "description": "Màn hình Dynamic AMOLED, cảm biến vân tay siêu âm, 3 camera.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "128GB"
+          },
+          "price": 17490000,
+          "stock": 20
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "512GB"
+          },
+          "price": 21490000,
+          "stock": 63
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Trắng",
+            "Dung lượng": "128GB"
+          },
+          "price": 17490000,
+          "stock": 96
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Trắng",
+            "Dung lượng": "512GB"
+          },
+          "price": 21490000,
+          "stock": 74
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "128GB"
+          },
+          "price": 17490000,
+          "stock": 56
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "512GB"
+          },
+          "price": 21490000,
+          "stock": 44
+        }
+      ]
+    },
+    {
+      "name": "vivo S1",
+      "brand": "vivo",
+      "category": "Điện thoại",
+      "description": "Camera selfie 32MP, màn hình Super AMOLED, thiết kế gradient.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Xanh",
+            "Dung lượng": "128GB"
+          },
+          "price": 6190000,
+          "stock": 87
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "128GB"
+          },
+          "price": 6190000,
+          "stock": 66
+        }
+      ]
+    },
+    {
+      "name": "vivo V9",
+      "brand": "vivo",
+      "category": "Điện thoại",
+      "description": "Màn hình tai thỏ 6.3 inch, camera selfie AI 24MP.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-v9/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Vàng",
+            "Dung lượng": "64GB"
+          },
+          "price": 7490000,
+          "stock": 56
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "64GB"
+          },
+          "price": 7490000,
+          "stock": 42
+        }
+      ]
+    },
+    {
+      "name": "vivo X21",
+      "brand": "vivo",
+      "category": "Điện thoại",
+      "description": "Một trong những máy đầu tiên có vân tay dưới màn hình.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/1.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/2.webp",
+        "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Đen",
+            "Dung lượng": "128GB"
+          },
+          "price": 12490000,
+          "stock": 6
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đỏ",
+            "Dung lượng": "128GB"
+          },
+          "price": 12490000,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "name": "MacBook Pro 14 inch",
+      "brand": "Apple",
+      "category": "Laptop",
+      "description": "Màn hình Liquid Retina XDR, chip Apple Silicon, pin dùng cả ngày.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "RAM": "16GB",
+            "Dung lượng": "512GB"
+          },
+          "price": 49990000,
+          "stock": 81
+        },
+        {
+          "attributes": {
+            "RAM": "16GB",
+            "Dung lượng": "1TB"
+          },
+          "price": 54990000,
+          "stock": 107
+        },
+        {
+          "attributes": {
+            "RAM": "32GB",
+            "Dung lượng": "512GB"
+          },
+          "price": 59990000,
+          "stock": 67
+        },
+        {
+          "attributes": {
+            "RAM": "32GB",
+            "Dung lượng": "1TB"
+          },
+          "price": 64990000,
+          "stock": 30
+        }
+      ]
+    },
+    {
+      "name": "ASUS Zenbook Pro Duo",
+      "brand": "ASUS",
+      "category": "Laptop",
+      "description": "Hai màn hình với ScreenPad Plus, tối ưu cho sáng tạo nội dung.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "RAM": "16GB",
+            "Dung lượng": "1TB"
+          },
+          "price": 44990000,
+          "stock": 67
+        },
+        {
+          "attributes": {
+            "RAM": "32GB",
+            "Dung lượng": "1TB"
+          },
+          "price": 50990000,
+          "stock": 103
+        }
+      ]
+    },
+    {
+      "name": "Huawei MateBook X Pro",
+      "brand": "Huawei",
+      "category": "Laptop",
+      "description": "Vỏ kim loại nguyên khối, màn hình 3K cảm ứng, siêu mỏng nhẹ.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/2.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "RAM": "16GB",
+            "Dung lượng": "512GB"
+          },
+          "price": 34990000,
+          "stock": 108
+        },
+        {
+          "attributes": {
+            "RAM": "16GB",
+            "Dung lượng": "1TB"
+          },
+          "price": 37990000,
+          "stock": 89
+        }
+      ]
+    },
+    {
+      "name": "Lenovo Yoga 920",
+      "brand": "Lenovo",
+      "category": "Laptop",
+      "description": "Laptop 2-in-1 xoay gập 360 độ, hỗ trợ bút cảm ứng.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/1.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/2.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "RAM": "8GB",
+            "Dung lượng": "256GB"
+          },
+          "price": 27490000,
+          "stock": 111
+        },
+        {
+          "attributes": {
+            "RAM": "16GB",
+            "Dung lượng": "256GB"
+          },
+          "price": 30490000,
+          "stock": 63
+        }
+      ]
+    },
+    {
+      "name": "Dell XPS 13 9300",
+      "brand": "Dell",
+      "category": "Laptop",
+      "description": "Màn hình InfinityEdge viền siêu mỏng, bàn phím êm, vỏ nhôm cao cấp.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp",
+        "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "RAM": "16GB",
+            "Dung lượng": "512GB"
+          },
+          "price": 37490000,
+          "stock": 17
+        },
+        {
+          "attributes": {
+            "RAM": "32GB",
+            "Dung lượng": "512GB"
+          },
+          "price": 42490000,
+          "stock": 96
+        }
+      ]
+    },
+    {
+      "name": "iPad mini 2021",
+      "brand": "Apple",
+      "category": "Máy tính bảng",
+      "description": "Màn hình 8.3 inch, chip A15 Bionic, hỗ trợ Apple Pencil 2.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Ánh sao",
+            "Dung lượng": "64GB"
+          },
+          "price": 12490000,
+          "stock": 70
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Ánh sao",
+            "Dung lượng": "256GB"
+          },
+          "price": 16490000,
+          "stock": 28
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Tím",
+            "Dung lượng": "64GB"
+          },
+          "price": 12490000,
+          "stock": 112
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Tím",
+            "Dung lượng": "256GB"
+          },
+          "price": 16490000,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "name": "Samsung Galaxy Tab S8+",
+      "brand": "Samsung",
+      "category": "Máy tính bảng",
+      "description": "Màn hình Super AMOLED 12.4 inch, kèm bút S Pen.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "128GB"
+          },
+          "price": 14990000,
+          "stock": 120
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xám",
+            "Dung lượng": "256GB"
+          },
+          "price": 17490000,
+          "stock": 17
+        }
+      ]
+    },
+    {
+      "name": "Samsung Galaxy Tab",
+      "brand": "Samsung",
+      "category": "Máy tính bảng",
+      "description": "Máy tính bảng giải trí giá tốt, loa kép âm thanh vòm.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/1.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/2.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/3.webp",
+        "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-white/4.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Trắng",
+            "Dung lượng": "64GB"
+          },
+          "price": 8690000,
+          "stock": 114
+        }
+      ]
+    },
+    {
+      "name": "AirPods",
+      "brand": "Apple",
+      "category": "Âm thanh",
+      "description": "Kết nối tức thì với iPhone, hộp sạc nhỏ gọn, chất âm cân bằng.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/2.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 3190000,
+          "stock": 62
+        }
+      ]
+    },
+    {
+      "name": "AirPods Max",
+      "brand": "Apple",
+      "category": "Âm thanh",
+      "description": "Tai nghe chụp tai chống ồn chủ động, âm thanh không gian.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/1.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Bạc"
+          },
+          "price": 13690000,
+          "stock": 16
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Xanh"
+          },
+          "price": 13690000,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "name": "Beats Flex",
+      "brand": "Beats",
+      "category": "Âm thanh",
+      "description": "Tai nghe không dây dạng vòng cổ, pin 12 giờ, nam châm tự ngắt.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/1.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 1190000,
+          "stock": 112
+        }
+      ]
+    },
+    {
+      "name": "Amazon Echo Plus",
+      "brand": "Amazon",
+      "category": "Âm thanh",
+      "description": "Loa thông minh tích hợp Alexa và hub điều khiển nhà thông minh.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/1.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/2.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 2490000,
+          "stock": 106
+        }
+      ]
+    },
+    {
+      "name": "HomePod mini",
+      "brand": "Apple",
+      "category": "Âm thanh",
+      "description": "Loa thông minh nhỏ gọn, âm thanh 360 độ, điều khiển bằng Siri.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/1.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 2490000,
+          "stock": 20
+        }
+      ]
+    },
+    {
+      "name": "Apple Watch Series 4",
+      "brand": "Apple",
+      "category": "Đồng hồ thông minh",
+      "description": "Đo điện tâm đồ, phát hiện té ngã, màn hình lớn hơn 30%.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/2.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/3.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Vàng"
+          },
+          "price": 8690000,
+          "stock": 101
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Bạc"
+          },
+          "price": 8690000,
+          "stock": 39
+        }
+      ]
+    },
+    {
+      "name": "Đế sạc không dây AirPower",
+      "brand": "Apple",
+      "category": "Phụ kiện",
+      "description": "Sạc không dây cùng lúc nhiều thiết bị Apple.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/1.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 1990000,
+          "stock": 86
+        }
+      ]
+    },
+    {
+      "name": "Củ sạc iPhone 20W",
+      "brand": "Apple",
+      "category": "Phụ kiện",
+      "description": "Sạc nhanh USB-C 20W cho iPhone và iPad.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/1.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/2.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 490000,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "name": "Pin sạc MagSafe",
+      "brand": "Apple",
+      "category": "Phụ kiện",
+      "description": "Pin dự phòng hít nam châm MagSafe, sạc không dây tiện lợi.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/2.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 2490000,
+          "stock": 79
+        }
+      ]
+    },
+    {
+      "name": "Ốp lưng iPhone 12 MagSafe",
+      "brand": "Apple",
+      "category": "Phụ kiện",
+      "description": "Ốp silicon mềm mịn, tương thích sạc MagSafe.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/1.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/2.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/3.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/4.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {
+            "Màu sắc": "Mận"
+          },
+          "price": 690000,
+          "stock": 115
+        },
+        {
+          "attributes": {
+            "Màu sắc": "Đen"
+          },
+          "price": 690000,
+          "stock": 97
+        }
+      ]
+    },
+    {
+      "name": "Gậy monopod",
+      "brand": "TechGear",
+      "category": "Phụ kiện",
+      "description": "Gậy chống rung một chân cho điện thoại và máy ảnh.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/1.webp",
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/monopod/2.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 490000,
+          "stock": 74
+        }
+      ]
+    },
+    {
+      "name": "Đèn selfie kẹp điện thoại",
+      "brand": "GadgetMaster",
+      "category": "Phụ kiện",
+      "description": "Đèn LED trợ sáng 3 chế độ, kẹp được mọi điện thoại.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-lamp-with-iphone/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-lamp-with-iphone/1.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 390000,
+          "stock": 80
+        }
+      ]
+    },
+    {
+      "name": "Gậy chụp ảnh selfie",
+      "brand": "SnapTech",
+      "category": "Phụ kiện",
+      "description": "Gậy selfie kèm remote Bluetooth, gấp gọn bỏ túi.",
+      "status": "ACTIVE",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/1.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 290000,
+          "stock": 81
+        }
+      ]
+    },
+    {
+      "name": "Chân máy quay studio",
+      "brand": "ProVision",
+      "category": "Phụ kiện",
+      "description": "Chân máy quay chuyên nghiệp cho studio truyền hình.",
+      "status": "DRAFT",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/tv-studio-camera-pedestal/thumbnail.webp",
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/tv-studio-camera-pedestal/1.webp"
+      ],
+      "variants": [
+        {
+          "attributes": {},
+          "price": 12490000,
+          "stock": 69
+        }
+      ]
+    }
+  ]
+}

@@ -36,6 +36,9 @@ public interface OrderService {
     void updateOrderStatus(String orderUuid, String status, String cancellationReason);
 
     boolean hasDeliveredOrderContainingVariants(Long userId, java.util.Collection<Long> variantIds);
+
+    /** Order lines of the user's DELIVERED orders, most recently delivered first. */
+    List<com.phananh.e_commerce.order.application.dto.projection.order.DeliveredItemProjection> getDeliveredItems(Long userId);
 }
 
 

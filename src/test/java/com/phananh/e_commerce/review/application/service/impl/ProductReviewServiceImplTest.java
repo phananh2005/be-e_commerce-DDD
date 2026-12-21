@@ -4,7 +4,15 @@ import com.phananh.e_commerce.core.exception.AppException;
 import com.phananh.e_commerce.core.exception.ErrorCode;
 import com.phananh.e_commerce.order.application.service.OrderService;
 import com.phananh.e_commerce.product.application.service.ProductInternalService;
+import com.phananh.e_commerce.order.application.dto.projection.order.DeliveredItemProjection;
+import com.phananh.e_commerce.product.application.dto.response.internal.ProductBriefResponse;
 import com.phananh.e_commerce.review.application.dto.response.MyProductReviewResponse;
+import com.phananh.e_commerce.review.application.dto.response.MyReviewResponse;
+import com.phananh.e_commerce.review.application.dto.response.PendingReviewResponse;
+import com.phananh.e_commerce.review.presentation.dto.request.ReviewPageRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import com.phananh.e_commerce.review.application.mapper.ProductReviewMapper;
 import com.phananh.e_commerce.review.domain.model.ProductReview;
 import com.phananh.e_commerce.review.domain.repository.ProductReviewRepository;
@@ -24,8 +32,11 @@ import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
@@ -209,5 +220,71 @@ class ProductReviewServiceImplTest {
         assertThrows(IllegalArgumentException.class, () -> ProductReview.create(PRODUCT_ID, USER_ID, 0, null));
         assertThrows(IllegalArgumentException.class, () -> ProductReview.create(PRODUCT_ID, USER_ID, 6, null));
         assertThrows(IllegalArgumentException.class, () -> ProductReview.create(PRODUCT_ID, USER_ID, null, null));
+    }
+
+    private ReviewPageRequest page(int page, int size) {
+        ReviewPageRequest r = new ReviewPageRequest();
+        r.setPage(page);
+        r.setSize(size);
+        return r;
+    }
+
+    @Test
+    @DisplayName("Chờ đánh giá: bỏ sản phẩm đã đánh giá, gộp trùng theo lần giao gần nhất, phân trang")
+    void getPendingReviews_filtersDedupesAndPages() {
+        when(userService.getIdByUserName("customer1")).thenReturn(USER_ID);
+        UUID newOrder = UUID.randomUUID(), oldOrder = UUID.randomUUID();
+        LocalDateTime now = LocalDateTime.now();
+        // newest first, as returned by the order context
+        when(orderService.getDeliveredItems(USER_ID)).thenReturn(List.of(
+                new DeliveredItemProjection(100L, newOrder, now),                 // product 10 (latest)
+                new DeliveredItemProjection(200L, newOrder, now),                 // product 20 (already reviewed)
+                new DeliveredItemProjection(101L, oldOrder, now.minusDays(5)),    // product 10 again (older)
+                new DeliveredItemProjection(300L, oldOrder, now.minusDays(5)),    // product 30
+                new DeliveredItemProjection(999L, oldOrder, now.minusDays(5))));  // unknown variant
+        when(productInternalService.getProductBriefsByVariantIds(List.of(100L, 200L, 101L, 300L, 999L))).thenReturn(Map.of(
+                100L, new ProductBriefResponse(10L, "p10", "Sản phẩm 10", "a10"),
+                101L, new ProductBriefResponse(10L, "p10", "Sản phẩm 10", "a10"),
+                200L, new ProductBriefResponse(20L, "p20", "Sản phẩm 20", "a20"),
+                300L, new ProductBriefResponse(30L, "p30", "Sản phẩm 30", "a30")));
+        when(productReviewRepository.findReviewedProductIds(USER_ID)).thenReturn(List.of(20L));
+
+        Page<PendingReviewResponse> first = service.getPendingReviews(page(0, 1));
+        assertEquals(2, first.getTotalElements());
+        assertEquals("p10", first.getContent().get(0).getProductUuid());
+        assertEquals(newOrder.toString(), first.getContent().get(0).getOrderUuid());
+
+        Page<PendingReviewResponse> second = service.getPendingReviews(page(1, 1));
+        assertEquals("p30", second.getContent().get(0).getProductUuid());
+
+        assertTrue(service.getPendingReviews(page(5, 1)).getContent().isEmpty());
+    }
+
+    @Test
+    @DisplayName("Chờ đánh giá: chưa có đơn đã giao -> trang rỗng")
+    void getPendingReviews_noDeliveredOrders() {
+        when(userService.getIdByUserName("customer1")).thenReturn(USER_ID);
+        when(orderService.getDeliveredItems(USER_ID)).thenReturn(List.of());
+
+        assertEquals(0, service.getPendingReviews(page(0, 10)).getTotalElements());
+        verifyNoInteractions(productInternalService);
+    }
+
+    @Test
+    @DisplayName("Đánh giá của tôi: gắn thông tin sản phẩm vào từng đánh giá")
+    void getMyReviews_attachesProduct() {
+        when(userService.getIdByUserName("customer1")).thenReturn(USER_ID);
+        ProductReview review = ProductReview.create(PRODUCT_ID, USER_ID, 4, "Tốt");
+        when(productReviewRepository.findByUserId(eq(USER_ID), any(Pageable.class)))
+                .thenAnswer(inv -> new PageImpl<>(List.of(review), inv.getArgument(1), 1));
+        when(productInternalService.getProductBriefsByIds(List.of(PRODUCT_ID)))
+                .thenReturn(Map.of(PRODUCT_ID, new ProductBriefResponse(PRODUCT_ID, PRODUCT_UUID, "iPhone", "img")));
+
+        MyReviewResponse item = service.getMyReviews(page(0, 10)).getContent().get(0);
+
+        assertEquals(4, item.getRating());
+        assertEquals("Tốt", item.getComment());
+        assertEquals(PRODUCT_UUID, item.getProductUuid());
+        assertEquals("iPhone", item.getProductName());
     }
 }

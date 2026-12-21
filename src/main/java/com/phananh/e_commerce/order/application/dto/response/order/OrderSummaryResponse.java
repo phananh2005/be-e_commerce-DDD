@@ -21,6 +21,7 @@ public class OrderSummaryResponse {
     @Data
     @Builder
     public static class Item {
+        private String productUuid;
         private String productName;
         private String skuCode;
         private Integer quantity;

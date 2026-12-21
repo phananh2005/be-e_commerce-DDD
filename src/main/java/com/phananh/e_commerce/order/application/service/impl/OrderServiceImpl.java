@@ -344,4 +344,11 @@ public class OrderServiceImpl implements OrderService {
         if (userId == null || variantIds == null || variantIds.isEmpty()) return false;
         return orderItemRepository.existsByUserIdAndStatusAndVariantIdIn(userId, OrderStatus.DELIVERED, variantIds);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<com.phananh.e_commerce.order.application.dto.projection.order.DeliveredItemProjection> getDeliveredItems(Long userId) {
+        if (userId == null) return List.of();
+        return orderItemRepository.findItemsByUserIdAndStatus(userId, OrderStatus.DELIVERED);
+    }
 }

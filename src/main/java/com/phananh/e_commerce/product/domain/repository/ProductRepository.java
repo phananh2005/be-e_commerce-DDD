@@ -27,5 +27,9 @@ public interface ProductRepository {
     Optional<Product> findByProductVariants_Id(Long variantId);
 
     int applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta);
+
+    List<ProductVariant> getVariantsByIds(java.util.Collection<Long> variantIds);
+
+    List<Product> getProductsByIds(java.util.Collection<Long> productIds);
 }
 

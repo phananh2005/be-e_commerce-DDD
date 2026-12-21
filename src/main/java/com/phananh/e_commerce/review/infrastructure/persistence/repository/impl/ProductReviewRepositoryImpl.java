@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -39,5 +40,15 @@ public class ProductReviewRepositoryImpl implements ProductReviewRepository {
             return springDataProductReviewRepository.findByProductId(productId, pageable);
         }
         return springDataProductReviewRepository.findByProductIdAndRating(productId, rating, pageable);
+    }
+
+    @Override
+    public Page<ProductReview> findByUserId(Long userId, Pageable pageable) {
+        return springDataProductReviewRepository.findByUserId(userId, pageable);
+    }
+
+    @Override
+    public List<Long> findReviewedProductIds(Long userId) {
+        return springDataProductReviewRepository.findProductIdsByUserId(userId);
     }
 }

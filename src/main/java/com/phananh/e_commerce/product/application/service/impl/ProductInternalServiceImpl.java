@@ -14,7 +14,12 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.phananh.e_commerce.product.application.dto.response.internal.ProductBriefResponse;
+
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -78,5 +83,36 @@ public class ProductInternalServiceImpl implements ProductInternalService {
         if (productRepository.applyRatingChange(productId, ratingSumDelta, reviewCountDelta) == 0) {
             throw new AppException(ErrorCode.PRODUCT_NOT_FOUND);
         }
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Map<Long, ProductBriefResponse> getProductBriefsByVariantIds(Collection<Long> variantIds) {
+        Map<Long, ProductBriefResponse> result = new HashMap<>();
+        if (variantIds == null || variantIds.isEmpty()) return result;
+        Map<Long, ProductBriefResponse> byProduct = new HashMap<>();
+        for (ProductVariant variant : productRepository.getVariantsByIds(variantIds)) {
+            Product product = variant.getProduct();
+            result.put(variant.getId(), byProduct.computeIfAbsent(product.getId(), id -> toBrief(product)));
+        }
+        return result;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Map<Long, ProductBriefResponse> getProductBriefsByIds(Collection<Long> productIds) {
+        Map<Long, ProductBriefResponse> result = new HashMap<>();
+        if (productIds == null || productIds.isEmpty()) return result;
+        for (Product product : productRepository.getProductsByIds(productIds)) {
+            result.put(product.getId(), toBrief(product));
+        }
+        return result;
+    }
+
+    private static ProductBriefResponse toBrief(Product product) {
+        return new ProductBriefResponse(product.getId(),
+                product.getUuid() != null ? product.getUuid().toString() : null,
+                product.getName(),
+                product.getAvatarUrl());
     }
 }

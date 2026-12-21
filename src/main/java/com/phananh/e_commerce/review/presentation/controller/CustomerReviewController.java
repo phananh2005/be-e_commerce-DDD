@@ -3,6 +3,9 @@ package com.phananh.e_commerce.review.presentation.controller;
 import com.phananh.e_commerce.core.infrastructure.annotation.Idempotent;
 import com.phananh.e_commerce.core.presentation.dto.response.ApiResponse;
 import com.phananh.e_commerce.review.application.dto.response.MyProductReviewResponse;
+import com.phananh.e_commerce.review.application.dto.response.MyReviewResponse;
+import com.phananh.e_commerce.review.application.dto.response.PendingReviewResponse;
+import com.phananh.e_commerce.review.presentation.dto.request.ReviewPageRequest;
 import com.phananh.e_commerce.review.application.dto.response.ProductReviewResponse;
 import com.phananh.e_commerce.review.application.service.ProductReviewService;
 import com.phananh.e_commerce.review.presentation.dto.request.ProductReviewRequest;
@@ -33,6 +36,24 @@ public class CustomerReviewController {
         return ResponseEntity.ok(ApiResponse.<Page<ProductReviewResponse>>builder()
                 .message("Get product reviews successfully")
                 .result(productReviewService.getReviewsByProduct(productUuid, request))
+                .build());
+    }
+
+    @Operation(summary = "Danh sách đánh giá của tôi", description = "Các đánh giá khách đã viết, kèm thông tin sản phẩm, mới sửa gần nhất trước")
+    @GetMapping("/reviews/me")
+    public ResponseEntity<ApiResponse<Page<MyReviewResponse>>> getMyReviews(@ModelAttribute @Valid ReviewPageRequest request) {
+        return ResponseEntity.ok(ApiResponse.<Page<MyReviewResponse>>builder()
+                .message("Get my reviews successfully")
+                .result(productReviewService.getMyReviews(request))
+                .build());
+    }
+
+    @Operation(summary = "Sản phẩm chờ đánh giá", description = "Sản phẩm trong đơn DELIVERED mà khách chưa đánh giá, giao gần nhất trước")
+    @GetMapping("/reviews/pending")
+    public ResponseEntity<ApiResponse<Page<PendingReviewResponse>>> getPendingReviews(@ModelAttribute @Valid ReviewPageRequest request) {
+        return ResponseEntity.ok(ApiResponse.<Page<PendingReviewResponse>>builder()
+                .message("Get pending reviews successfully")
+                .result(productReviewService.getPendingReviews(request))
                 .build());
     }
 

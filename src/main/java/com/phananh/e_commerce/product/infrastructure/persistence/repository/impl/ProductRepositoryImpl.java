@@ -140,6 +140,16 @@ public class ProductRepositoryImpl implements ProductRepository {
     }
 
     @Override
+    public List<ProductVariant> getVariantsByIds(java.util.Collection<Long> variantIds) {
+        return springDataProductVariantRepository.findByIdIn(List.copyOf(variantIds));
+    }
+
+    @Override
+    public List<Product> getProductsByIds(java.util.Collection<Long> productIds) {
+        return springDataProductRepository.findAllById(productIds);
+    }
+
+    @Override
     public int applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta) {
         return springDataProductRepository.applyRatingChange(productId, ratingSumDelta, reviewCountDelta);
     }

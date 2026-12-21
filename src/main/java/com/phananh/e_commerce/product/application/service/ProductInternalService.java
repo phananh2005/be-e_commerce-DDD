@@ -10,4 +10,8 @@ public interface ProductInternalService {
     Long getProductIdByUuid(String productUuid);
     java.util.List<Long> getVariantIdsByProductId(Long productId);
     void applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta);
+    /** variantId -> product brief; unknown variant ids are left out. */
+    java.util.Map<Long, com.phananh.e_commerce.product.application.dto.response.internal.ProductBriefResponse> getProductBriefsByVariantIds(java.util.Collection<Long> variantIds);
+    /** productId -> product brief; unknown product ids are left out. */
+    java.util.Map<Long, com.phananh.e_commerce.product.application.dto.response.internal.ProductBriefResponse> getProductBriefsByIds(java.util.Collection<Long> productIds);
 }

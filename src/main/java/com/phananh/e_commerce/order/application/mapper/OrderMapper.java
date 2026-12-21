@@ -28,6 +28,7 @@ public interface OrderMapper {
 
     default OrderSummaryResponse.Item toOrderSummaryItem(OrderItem orderItem, ProductInfoResponse productInfo) {
         return OrderSummaryResponse.Item.builder()
+                .productUuid(productInfo.getProductUuid())
                 .productName(productInfo.getProductName())
                 .skuCode(productInfo.getVariantSkuCode())
                 .quantity(orderItem.getQuantity())

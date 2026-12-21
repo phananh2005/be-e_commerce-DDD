@@ -13,8 +13,8 @@ public record DemoSeedProperties(boolean enabled,
                                  Integer reviewPercent,
                                  String password) {
     public DemoSeedProperties {
-        customers = customers == null || customers < 0 ? 80 : customers;
-        orders = orders == null || orders < 0 ? 1000 : orders;
+        customers = customers == null || customers < 0 ? 300 : customers;
+        orders = orders == null || orders < 0 ? 5000 : orders;
         // Share of delivered (customer, product) pairs that leave a review.
         reviewPercent = reviewPercent == null || reviewPercent < 0 || reviewPercent > 100 ? 65 : reviewPercent;
         password = password == null || password.isBlank() ? "123456" : password;

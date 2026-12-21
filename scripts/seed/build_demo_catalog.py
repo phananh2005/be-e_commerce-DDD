@@ -4,6 +4,8 @@ Build src/main/resources/seed/demo-catalog.json for the demo seeder.
 - Keeps the curated tech products already in the catalog (Vietnamese names, variants).
 - Adds non-tech products from a dummyjson.com dump (images hosted on cdn.dummyjson.com),
   with Vietnamese names, categories and variants.
+- Adds 2 sibling editions per base product (limited edition, combo, gift set, ...), each with
+  its own price, stock and description; the thumbnail rotates through the base gallery.
 - Writes long Vietnamese descriptions (intro, highlights, specs, usage, policies) with
   embedded images, using a small Markdown subset rendered by the FE:
       ## Heading      - bullet      ![alt](https://...)      plain paragraph
@@ -576,6 +578,116 @@ def policy_for(category):
     return [warranty, shipping, returns]
 
 
+# ── Sibling products: 2 extra editions per base product (per category) ────────
+# (name format, intro format, price multiplier, single variant or None to keep the base variants)
+SIBLINGS = {
+    "Điện thoại": [
+        ("{n} - Bản giới hạn", "Phiên bản giới hạn của {n} với hộp và phụ kiện thiết kế riêng, số lượng có hạn.", 1.12, None),
+        ("Combo {n} kèm ốp lưng và cường lực", "Combo tiết kiệm gồm {n}, ốp lưng chống sốc và kính cường lực dán sẵn.", 1.06, None)],
+    "Laptop": [
+        ("{n} - Bản nâng cấp", "Phiên bản nâng cấp của {n} với cấu hình mạnh hơn cho công việc nặng.", 1.18, None),
+        ("Combo {n} kèm balo và chuột", "Combo gồm {n}, balo chống sốc và chuột không dây.", 1.05, None)],
+    "Máy tính bảng": [
+        ("{n} - Bản LTE", "Phiên bản hỗ trợ SIM 4G của {n}, kết nối mọi lúc mọi nơi.", 1.15, None),
+        ("Combo {n} kèm bao da bàn phím", "Combo gồm {n} và bao da kèm bàn phím, biến máy tính bảng thành trợ thủ làm việc.", 1.12, None)],
+    "Âm thanh": [
+        ("{n} - Phiên bản đặc biệt", "Phiên bản phối màu đặc biệt của {n}, chất âm giữ nguyên.", 1.1, None),
+        ("Combo {n} kèm hộp đựng chống sốc", "Combo gồm {n} và hộp đựng chống sốc tiện mang theo.", 1.05, None)],
+    "Đồng hồ thông minh": [
+        ("{n} - Bản dây thép", "Phiên bản {n} đi kèm dây thép không gỉ sang trọng.", 1.15, None),
+        ("Combo {n} kèm dây thể thao", "Combo gồm {n} và một dây đeo thể thao thay thế.", 1.05, None)],
+    "Phụ kiện": [
+        ("{n} - Phiên bản nâng cấp", "Phiên bản nâng cấp của {n}, hoàn thiện tốt hơn và bền hơn.", 1.2, None),
+        ("Combo 2 {n}", "Combo 2 sản phẩm {n}, tiết kiệm hơn so với mua lẻ.", 1.85, ("Quy cách", "Combo 2"))],
+    "Làm đẹp": [
+        ("Set quà tặng {n}", "Set quà tặng gồm {n} cùng túi đựng xinh xắn, phù hợp tặng bạn bè và người thân.", 1.35, None),
+        ("{n} - Bản mini", "Phiên bản mini của {n}, nhỏ gọn để mang theo khi đi du lịch.", 0.55, ("Quy cách", "Mini"))],
+    "Nước hoa": [
+        ("Set quà {n}", "Set quà gồm {n} và sữa dưỡng thể cùng mùi hương, đóng hộp sang trọng.", 1.3, None),
+        ("{n} - Chiết 10ml", "Bản chiết 10ml của {n}, tiện thử mùi hoặc mang theo trong túi xách.", 0.2, ("Dung tích", "10ml"))],
+    "Nội thất": [
+        ("{n} - Mẫu 2025", "Mẫu cập nhật 2025 của {n} với đường nét hiện đại hơn.", 1.08, None),
+        ("{n} - Bản cao cấp", "Phiên bản cao cấp của {n}, vật liệu và hoàn thiện tốt hơn.", 1.3, None)],
+    "Trang trí nhà cửa": [
+        ("{n} - Mẫu mới", "Mẫu mới của {n} với màu sắc tươi tắn hơn.", 1.05, None),
+        ("Combo 2 {n}", "Combo 2 {n} để trang trí đồng bộ cho nhiều góc trong nhà.", 1.85, ("Quy cách", "Combo 2"))],
+    "Đồ dùng nhà bếp": [
+        ("{n} - Bản cao cấp", "Phiên bản cao cấp của {n}, chất liệu dày dặn và bền hơn.", 1.35, None),
+        ("Combo 2 {n}", "Combo 2 {n}, tiện dùng song song hoặc làm quà tặng.", 1.85, ("Quy cách", "Combo 2"))],
+    "Bách hóa": [
+        ("{n} - Hàng tuyển chọn", "{n} loại tuyển chọn, chất lượng đồng đều và được kiểm tra kỹ hơn.", 1.4, None),
+        ("{n} - Gói tiết kiệm", "Gói tiết kiệm của {n} cho gia đình dùng nhiều, giá tốt hơn mua lẻ.", 2.6, ("Quy cách", "Gói tiết kiệm"))],
+    "Thời trang nam": [
+        ("{n} - Bộ sưu tập Thu Đông", "Thiết kế {n} trong bộ sưu tập Thu Đông, chất vải dày dặn hơn.", 1.15, None),
+        ("{n} - Form rộng", "Phiên bản form rộng của {n}, thoải mái và phong cách.", 1.05, None)],
+    "Thời trang nữ": [
+        ("{n} - Bộ sưu tập Xuân Hè", "Thiết kế {n} trong bộ sưu tập Xuân Hè, chất vải nhẹ và thoáng hơn.", 1.1, None),
+        ("{n} - Bản dài tay", "Phiên bản dài tay của {n}, kín đáo và thanh lịch.", 1.12, None)],
+    "Giày dép": [
+        ("{n} - Phối màu mới", "Phối màu mới của {n}, dễ kết hợp với nhiều trang phục.", 1.05, None),
+        ("{n} - Bản giới hạn", "Phiên bản giới hạn của {n}, số lượng có hạn.", 1.3, None)],
+    "Túi xách": [
+        ("{n} - Mẫu mini", "Phiên bản mini của {n}, gọn nhẹ cho những buổi dạo phố.", 0.75, None),
+        ("{n} - Bản giới hạn", "Phiên bản giới hạn của {n} với chi tiết kim loại mạ vàng.", 1.3, None)],
+    "Trang sức": [
+        ("{n} - Bộ quà tặng", "{n} đóng trong hộp quà sang trọng, kèm thiệp chúc mừng.", 1.25, None),
+        ("{n} - Mẫu mới", "Mẫu mới của {n} với kiểu dáng tinh tế hơn.", 1.05, None)],
+    "Kính mắt": [
+        ("{n} - Tròng phân cực", "Phiên bản tròng phân cực của {n}, giảm chói khi lái xe và đi biển.", 1.25, None),
+        ("{n} - Gọng kim loại", "Phiên bản gọng kim loại của {n}, bền và sang trọng hơn.", 1.15, None)],
+    "Đồng hồ thời trang": [
+        ("{n} - Bản giới hạn", "Phiên bản giới hạn của {n}, đánh số riêng trên nắp lưng.", 1.25, None),
+        ("{n} - Dây kim loại", "Phiên bản {n} đi kèm dây kim loại thay cho dây nguyên bản.", 1.08, None)],
+    "Thể thao": [
+        ("{n} - Bản thi đấu", "Phiên bản thi đấu của {n}, đạt tiêu chuẩn cho giải phong trào.", 1.3, None),
+        ("Combo tập luyện {n}", "Combo tập luyện gồm {n} và túi đựng, tiện mang ra sân.", 1.8, ("Quy cách", "Combo tập luyện"))],
+}
+
+
+def round_vnd(value: float) -> int:
+    step = 1_000 if value < 200_000 else 10_000
+    return max(9_900, math.ceil(value / step) * step - (100 if step == 1_000 else 1_000))
+
+
+def add_siblings(catalog):
+    names = {p["name"] for p in catalog["products"]}
+    sibling_names = {fmt.format(n=p["name"]) for p in catalog["products"] for fmt, *_ in SIBLINGS[p["category"]]}
+    bases = [p for p in catalog["products"] if p["name"] not in sibling_names]
+    added = 0
+    for base in bases:
+        intro_base = base["description"].split("\n")[0]
+        for k, (fmt, intro_fmt, mult, single) in enumerate(SIBLINGS[base["category"]], start=1):
+            name = fmt.format(n=base["name"])
+            if name in names:
+                continue
+            rng = rng_for(name)
+            imgs = base["images"]
+            shift = k % len(imgs) if imgs else 0
+            images = imgs[shift:] + imgs[:shift]
+            if single:
+                min_price = min(v["price"] for v in base["variants"])
+                variants = [{"attributes": {single[0]: single[1]}, "price": round_vnd(min_price * mult),
+                             "stock": rng.randint(5, 200)}]
+            else:
+                variants = [{"attributes": dict(v["attributes"]), "price": round_vnd(v["price"] * mult),
+                             "stock": 0 if rng.random() < 0.05 else rng.randint(5, 200)} for v in base["variants"]]
+            catalog["products"].append({
+                "name": name,
+                "brand": base["brand"],
+                "category": base["category"],
+                "description": build_description(name, base["brand"], base["category"],
+                                                 intro_fmt.format(n=base["name"]) + " " + intro_base,
+                                                 images, variants, policy_for(base["category"]), rng),
+                "status": "INACTIVE" if rng.random() < 0.04 else "ACTIVE",
+                "thumbnail": images[0] if len(imgs) > 1 else base["thumbnail"],
+                "images": images,
+                "variants": variants,
+            })
+            names.add(name)
+            added += 1
+    return added
+
+
 def main(dummy_path: str):
     dummy = json.loads(Path(dummy_path).read_text(encoding="utf-8"))["products"]
     by_id = {p["id"]: p for p in dummy}
@@ -634,6 +746,8 @@ def main(dummy_path: str):
             "variants": variants,
         })
         existing_names.add(name)
+
+    add_siblings(catalog)
 
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(catalog['categories'])} categories, {len(catalog['brands'])} brands, {len(catalog['products'])} products")

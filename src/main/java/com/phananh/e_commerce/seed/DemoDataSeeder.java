@@ -172,8 +172,8 @@ public class DemoDataSeeder implements ApplicationRunner {
 
         log.info("[DemoSeed] {} danh mục, {} thương hiệu, {} sản phẩm, {} khách hàng, {} đơn hàng, {} đánh giá",
                 categoryIds.size(), brandIds.size(), catalog.products().size(), customers.size(), orders, reviews);
-        log.info("[DemoSeed] Tài khoản: storeadmin / shipper / customer01..customer{} — mật khẩu '{}'",
-                String.format("%02d", customers.size()), props.password());
+        log.info("[DemoSeed] Tài khoản: storeadmin / shipper / customer001..customer{} — mật khẩu '{}'",
+                String.format("%03d", customers.size()), props.password());
         log.info("=== [DemoSeed] Hoàn tất ===");
     }
 
@@ -195,7 +195,7 @@ public class DemoDataSeeder implements ApplicationRunner {
     private List<Customer> seedCustomers(int count) {
         List<Customer> customers = new ArrayList<>();
         for (int i = 1; i <= count; i++) {
-            String username = String.format("customer%02d", i);
+            String username = String.format("customer%03d", i);
             String fullName = pick(LAST_NAMES) + " " + pick(MIDDLE_NAMES) + " " + pick(FIRST_NAMES);
             String phone = String.format("0912%06d", i);
             String address = pick(ADDRESSES);

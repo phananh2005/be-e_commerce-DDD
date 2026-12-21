@@ -21,6 +21,21 @@ public class StringUtils {
         return str == null || str.isBlank();
     }
 
+    /**
+     * Plain text of a product description written in the FE's Markdown subset
+     * ({@code ## heading}, {@code - bullet}, {@code ![alt](url)}): drops images and markers,
+     * collapses whitespace. Used before indexing so image URLs do not pollute search terms.
+     */
+    public static String markdownToPlainText(String markdown) {
+        if (markdown == null) return null;
+        return markdown
+                .replaceAll("!\\[[^\\]]*]\\([^)\\s]*\\)", " ")
+                .replaceAll("(?m)^[ \\t]*#{1,6}[ \\t]+", "")
+                .replaceAll("(?m)^[ \\t]*[-*][ \\t]+", "")
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
+
 //    @Override
 //    public String deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JacksonException {
 //        String value = p.getValueAsString();

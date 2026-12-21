@@ -1,5 +1,6 @@
 package com.phananh.e_commerce.product.infrastructure.messaging;
 
+import com.phananh.e_commerce.core.util.StringUtils;
 import com.phananh.e_commerce.product.infrastructure.config.RabbitMQConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,6 +39,8 @@ public class ProductEventConsumer {
         log.info("Received CDC event: {}", jsonPayload);
         try {
             ProductDocument doc = objectMapper.readValue(jsonPayload, ProductDocument.class);
+            // Mô tả lưu dạng Markdown (có ảnh): chỉ index phần chữ để URL ảnh không làm nhiễu tìm kiếm / more_like_this
+            doc.setDescription(StringUtils.markdownToPlainText(doc.getDescription()));
             if (doc.getId() != null) {
 
                 // Bỏ qua nếu message cũ hơn version đang có trên ES

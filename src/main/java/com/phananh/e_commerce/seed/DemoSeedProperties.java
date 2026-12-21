@@ -10,10 +10,13 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record DemoSeedProperties(boolean enabled,
                                  Integer customers,
                                  Integer orders,
+                                 Integer reviewPercent,
                                  String password) {
     public DemoSeedProperties {
-        customers = customers == null || customers < 0 ? 20 : customers;
-        orders = orders == null || orders < 0 ? 120 : orders;
+        customers = customers == null || customers < 0 ? 80 : customers;
+        orders = orders == null || orders < 0 ? 1000 : orders;
+        // Share of delivered (customer, product) pairs that leave a review.
+        reviewPercent = reviewPercent == null || reviewPercent < 0 || reviewPercent > 100 ? 65 : reviewPercent;
         password = password == null || password.isBlank() ? "123456" : password;
     }
 }

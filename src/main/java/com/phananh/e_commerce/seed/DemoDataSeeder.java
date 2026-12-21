@@ -51,8 +51,9 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * Seeds a realistic demo shop: catalog (from {@code seed/demo-catalog.json}), staff and
- * customer accounts, and orders spread over the last 90 days.
+ * Seeds a realistic demo shop: catalog (from {@code seed/demo-catalog.json}, built by
+ * {@code scripts/seed/build_demo_catalog.py}), staff and customer accounts, orders spread over
+ * the last 180 days, and product reviews for delivered orders.
  *
  * <p>Runs only with {@code app.seed.demo.enabled=true} and only on an empty catalog.
  * Products are written through JPA so the MySQL binlog CDC syncs them to Elasticsearch.
@@ -64,7 +65,8 @@ import java.util.stream.Collectors;
 public class DemoDataSeeder implements ApplicationRunner {
 
     private static final String CATALOG_PATH = "seed/demo-catalog.json";
-    private static final int ORDER_HISTORY_DAYS = 90;
+    private static final int ORDER_HISTORY_DAYS = 180;
+    private static final Set<String> BULKY_CATEGORIES = Set.of("Laptop", "Nội thất");
     private static final BigDecimal FREE_SHIPPING_FROM = BigDecimal.valueOf(1_000_000);
     private static final BigDecimal SHIPPING_FEE = BigDecimal.valueOf(30_000);
 
@@ -88,6 +90,32 @@ public class DemoDataSeeder implements ApplicationRunner {
             "Khách đặt nhầm phiên bản sản phẩm",
             "Không liên hệ được với khách hàng để giao",
             "Khách tìm được giá tốt hơn ở nơi khác"
+    };
+    /** Review comments by rating (index 0 = 1 star). */
+    private static final String[][] REVIEW_COMMENTS = {
+            {"Sản phẩm không giống mô tả, khá thất vọng.",
+             "Hàng giao bị lỗi, đang chờ shop hỗ trợ đổi.",
+             "Chất lượng kém so với giá tiền.",
+             "Đóng gói sơ sài, sản phẩm bị móp khi nhận."},
+            {"Dùng tạm được nhưng không như kỳ vọng.",
+             "Giao hàng chậm, sản phẩm bình thường.",
+             "Chất lượng chưa tương xứng với giá.",
+             "Màu sắc thực tế khác ảnh khá nhiều."},
+            {"Sản phẩm ổn trong tầm giá.",
+             "Tạm được, giao hàng hơi lâu.",
+             "Dùng được, chưa có gì nổi bật.",
+             "Chất lượng bình thường, đóng gói cẩn thận."},
+            {"Sản phẩm tốt, giao hàng nhanh.",
+             "Hài lòng, đúng mô tả. Trừ 1 sao vì hộp hơi móp.",
+             "Chất lượng tốt so với giá, sẽ ủng hộ shop tiếp.",
+             "Dùng thích, shop tư vấn nhiệt tình.",
+             "Hàng đẹp, giống hình, giao đúng hẹn."},
+            {"Tuyệt vời! Sản phẩm chất lượng, đóng gói rất cẩn thận.",
+             "Rất hài lòng, giao hàng siêu nhanh.",
+             "Hàng chính hãng, dùng rất thích, sẽ mua lại.",
+             "Đúng mô tả, giá tốt, shop phục vụ chu đáo.",
+             "Mua tặng người thân, ai cũng khen.",
+             "Chất lượng vượt mong đợi, 10 điểm cho shop!"}
     };
     private static final String[] RETURN_REASONS = {
             "Sản phẩm bị lỗi màn hình khi nhận hàng",
@@ -140,9 +168,10 @@ public class DemoDataSeeder implements ApplicationRunner {
         Map<String, Map<String, AttributeValue>> attributeValues = tx.execute(status -> seedAttributes(catalog));
         List<Sellable> sellables = seedProducts(catalog, categoryIds, brandIds, attributeValues);
         int orders = seedOrders(props.orders(), customers, sellables);
+        int reviews = tx.execute(status -> seedReviews(customers));
 
-        log.info("[DemoSeed] {} danh mục, {} thương hiệu, {} sản phẩm, {} khách hàng, {} đơn hàng",
-                categoryIds.size(), brandIds.size(), catalog.products().size(), customers.size(), orders);
+        log.info("[DemoSeed] {} danh mục, {} thương hiệu, {} sản phẩm, {} khách hàng, {} đơn hàng, {} đánh giá",
+                categoryIds.size(), brandIds.size(), catalog.products().size(), customers.size(), orders, reviews);
         log.info("[DemoSeed] Tài khoản: storeadmin / shipper / customer01..customer{} — mật khẩu '{}'",
                 String.format("%02d", customers.size()), props.password());
         log.info("=== [DemoSeed] Hoàn tất ===");
@@ -243,7 +272,7 @@ public class DemoDataSeeder implements ApplicationRunner {
             // One transaction per product: product + variants commit together, so the CDC
             // consumer sees the variant prices when it indexes the product.
             Product product = tx.execute(status -> productRepository.save(buildProduct(data, categoryIds, brandIds, attributeValues)));
-            boolean bulky = "Laptop".equals(data.category());
+            boolean bulky = BULKY_CATEGORIES.contains(data.category());
             if (product != null && product.getStatus() == ProductStatus.ACTIVE) {
                 product.getVariants().stream()
                         .filter(v -> v.getStockQuantity() > 0)
@@ -291,14 +320,18 @@ public class DemoDataSeeder implements ApplicationRunner {
         return product;
     }
 
-    /** "Apple" + "iPhone 13 Pro" -> "APPLE-IPHONE13PRO" (ASCII, no diacritics). */
+    /** "Apple" + "iPhone 13 Pro" -> "APPLE-IPHONE13PRO"; unbranded goods use "GEN" (ASCII, no diacritics). */
     private static String skuPrefix(String brand, String name) {
-        String ascii = Normalizer.normalize(name, Normalizer.Form.NFD)
+        String brandPart = brand == null ? "GEN" : toAsciiUpper(brand);
+        return (brandPart.isEmpty() ? "GEN" : brandPart) + "-" + toAsciiUpper(name);
+    }
+
+    private static String toAsciiUpper(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .replace('đ', 'd').replace('Đ', 'D')
                 .replaceAll("[^A-Za-z0-9]", "")
                 .toUpperCase(Locale.ROOT);
-        return brand.toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]", "") + "-" + ascii;
     }
 
     // ── Orders ─────────────────────────────────────────────────────────────────
@@ -409,6 +442,85 @@ public class DemoDataSeeder implements ApplicationRunner {
             case CANCELLED, RETURNED -> false;
             default -> method != PaymentMethod.COD;
         };
+    }
+
+    // ── Reviews ────────────────────────────────────────────────────────────────
+
+    /**
+     * One review per (customer, product) for a share of delivered purchases. Each product gets its own
+     * "quality" so averages differ between products. Writes the rating summary on products in one
+     * UPDATE that bumps version, so the CDC flow syncs averageRating/reviewCount to Elasticsearch.
+     */
+    private int seedReviews(List<Customer> customers) {
+        Map<Long, String> usernames = customers.stream().collect(Collectors.toMap(Customer::id, Customer::username));
+        List<Map<String, Object>> purchases = jdbc.queryForList("""
+                SELECT o.user_id, pv.product_id, MAX(o.modified_at) AS delivered_at
+                FROM orders o
+                JOIN order_items oi ON oi.order_id = o.id
+                JOIN product_variants pv ON pv.id = oi.variant_id
+                WHERE o.status = 'DELIVERED'
+                GROUP BY o.user_id, pv.product_id
+                ORDER BY o.user_id, pv.product_id
+                """);
+
+        Map<Long, Double> productQuality = new HashMap<>();
+        LocalDateTime now = LocalDateTime.now();
+        List<Object[]> rows = new ArrayList<>();
+        for (Map<String, Object> purchase : purchases) {
+            if (random.nextInt(100) >= props.reviewPercent()) {
+                continue;
+            }
+            Long userId = ((Number) purchase.get("user_id")).longValue();
+            Long productId = ((Number) purchase.get("product_id")).longValue();
+            String username = usernames.get(userId);
+            if (username == null) {
+                continue;
+            }
+            double quality = productQuality.computeIfAbsent(productId, id -> 3.3 + random.nextDouble() * 1.6);
+            int rating = (int) Math.max(1, Math.min(5, Math.round(quality + random.nextGaussian() * 0.9)));
+            String comment = random.nextInt(100) < 20 ? null : pick(REVIEW_COMMENTS[rating - 1]);
+
+            LocalDateTime createdAt = toLocalDateTime(purchase.get("delivered_at")).plusHours(6 + random.nextInt(24 * 6));
+            if (createdAt.isAfter(now)) {
+                createdAt = now.minusMinutes(1 + random.nextInt(60));
+            }
+            Timestamp ts = Timestamp.valueOf(createdAt);
+            rows.add(new Object[]{uuidBytes(new UUID(random.nextLong(), random.nextLong())), productId, userId,
+                    rating, comment, username, ts, username, ts});
+        }
+
+        jdbc.batchUpdate("""
+                INSERT INTO product_reviews (uuid, product_id, user_id, rating, comment, version,
+                                             created_by, created_at, modified_by, modified_at)
+                VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
+                """, rows);
+        jdbc.update("""
+                UPDATE products p
+                JOIN (SELECT product_id, SUM(rating) AS rating_sum, COUNT(*) AS review_count
+                      FROM product_reviews GROUP BY product_id) r ON r.product_id = p.id
+                SET p.rating_sum = r.rating_sum,
+                    p.review_count = r.review_count,
+                    p.average_rating = ROUND(r.rating_sum / r.review_count, 2),
+                    p.version = COALESCE(p.version, 0) + 1
+                """);
+        return rows.size();
+    }
+
+    private static LocalDateTime toLocalDateTime(Object value) {
+        if (value instanceof LocalDateTime ldt) {
+            return ldt;
+        }
+        if (value instanceof Timestamp ts) {
+            return ts.toLocalDateTime();
+        }
+        return LocalDateTime.now().minusDays(7);
+    }
+
+    private static byte[] uuidBytes(UUID uuid) {
+        return java.nio.ByteBuffer.allocate(16)
+                .putLong(uuid.getMostSignificantBits())
+                .putLong(uuid.getLeastSignificantBits())
+                .array();
     }
 
     private String pick(String[] values) {

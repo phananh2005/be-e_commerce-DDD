@@ -138,5 +138,10 @@ public class ProductRepositoryImpl implements ProductRepository {
     public Optional<Product> findByProductVariants_Id(Long variantId) {
         return Optional.ofNullable(springDataProductRepository.findByVariants_Id(variantId));
     }
+
+    @Override
+    public int applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta) {
+        return springDataProductRepository.applyRatingChange(productId, ratingSumDelta, reviewCountDelta);
+    }
 }
 

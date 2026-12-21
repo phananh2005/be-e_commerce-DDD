@@ -112,6 +112,13 @@ public class CustomerProductServiceImpl implements CustomerProductService {
             }))));
         }
 
+        if (request.getMinRating() != null && request.getMinRating() > 0) {
+            boolBuilder.filter(Query.of(q -> q.range(r -> r.number(n -> n
+                    .field("averageRating")
+                    .gte(request.getMinRating().doubleValue())
+            ))));
+        }
+
         boolBuilder.filter(Query.of(q -> q.term(t -> t
                 .field("status")
                 .value(ProductStatus.ACTIVE.name())

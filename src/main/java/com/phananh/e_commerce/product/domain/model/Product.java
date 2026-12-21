@@ -10,6 +10,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -49,6 +50,13 @@ public class Product extends BaseEntity{
 
     @Version
     private Long version;
+
+    // Chỉ đọc: được cập nhật nguyên tử bằng native SQL khi có đánh giá (xem SpringDataProductRepository#applyRatingChange)
+    @Column(name = "average_rating", precision = 3, scale = 2, insertable = false, updatable = false)
+    private BigDecimal averageRating;
+
+    @Column(name = "review_count", insertable = false, updatable = false)
+    private Integer reviewCount;
 
     @OneToMany(mappedBy = "product", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE}, orphanRemoval = true)
     @Builder.Default

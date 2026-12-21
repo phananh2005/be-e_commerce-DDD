@@ -42,6 +42,9 @@ public enum ErrorCode {
      PHONE_NUMBER_ALREADY_EXISTS(409, "Phone number already exists", HttpStatus.CONFLICT),
      PHONE_NUMBER_MISMATCH(400, "Phone number does not match Firebase token", HttpStatus.BAD_REQUEST),
      INVALID_FIREBASE_TOKEN(401, "Invalid Firebase ID token", HttpStatus.UNAUTHORIZED),
+     REVIEW_NOT_FOUND(404, "Review not found", HttpStatus.NOT_FOUND),
+     REVIEW_ALREADY_EXISTS(409, "You have already reviewed this product", HttpStatus.CONFLICT),
+     REVIEW_NOT_ALLOWED(403, "You can only review products from your delivered orders", HttpStatus.FORBIDDEN),
 
       // Server errors (5xx)
     INTERNAL_SERVER_ERROR(500, "Internal server error", HttpStatus.INTERNAL_SERVER_ERROR),

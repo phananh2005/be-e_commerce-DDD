@@ -14,6 +14,8 @@ public class ProductSummaryResponse {
     private String productName;
     private BigDecimal minPrice;
     private String avatarUrl;
+    private Double averageRating;
+    private Integer reviewCount;
 }
 
 

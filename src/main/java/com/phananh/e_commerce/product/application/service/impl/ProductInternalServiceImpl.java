@@ -14,6 +14,8 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -50,5 +52,31 @@ public class ProductInternalServiceImpl implements ProductInternalService {
     @Transactional(readOnly = true)
     public long countProducts() {
         return productRepository.count();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Long getProductIdByUuid(String productUuid) {
+        return productRepository.getProductByUuid(productUuid)
+                .map(Product::getId)
+                .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Long> getVariantIdsByProductId(Long productId) {
+        // Lấy cả biến thể đã ngừng bán: khách có thể đã mua trước khi biến thể bị ẩn
+        return productRepository.getVariantsByProductId(productId).stream()
+                .map(ProductVariant::getId)
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    public void applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta) {
+        if (ratingSumDelta == 0 && reviewCountDelta == 0) return;
+        if (productRepository.applyRatingChange(productId, ratingSumDelta, reviewCountDelta) == 0) {
+            throw new AppException(ErrorCode.PRODUCT_NOT_FOUND);
+        }
     }
 }

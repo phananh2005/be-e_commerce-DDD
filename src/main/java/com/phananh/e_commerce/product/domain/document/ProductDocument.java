@@ -63,4 +63,11 @@ public class ProductDocument {
 
     @Field(type = FieldType.Keyword)
     private String status;
+
+    // Đồng bộ từ products.average_rating / products.review_count qua luồng CDC
+    @Field(type = FieldType.Double)
+    private Double averageRating;
+
+    @Field(type = FieldType.Integer)
+    private Integer reviewCount;
 }

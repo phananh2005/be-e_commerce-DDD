@@ -7,4 +7,7 @@ public interface ProductInternalService {
     Integer getStockQuantityByVariantId(Long variantId);
     Long getVariantIdByUuid(String variantUuid);
     long countProducts();
+    Long getProductIdByUuid(String productUuid);
+    java.util.List<Long> getVariantIdsByProductId(Long productId);
+    void applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta);
 }

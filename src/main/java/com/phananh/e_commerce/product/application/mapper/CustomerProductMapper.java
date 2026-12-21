@@ -50,6 +50,8 @@ public interface CustomerProductMapper {
     @Mapping(target = "productName", source = "name")
     @Mapping(target = "minPrice", expression = "java(document.getMinPrice() != null ? java.math.BigDecimal.valueOf(document.getMinPrice()) : java.math.BigDecimal.ZERO)")
     @Mapping(source = "avatarUrl", target = "avatarUrl")
+    @Mapping(target = "averageRating", source = "averageRating", defaultValue = "0.0")
+    @Mapping(target = "reviewCount", source = "reviewCount", defaultValue = "0")
     ProductSummaryResponse toProductSummaryResponse(ProductDocument document);
 
     @Mapping(source = "id", target = "productId")
@@ -64,6 +66,8 @@ public interface CustomerProductMapper {
     @Mapping(target = "minPrice", expression = "java(getMinPrice(product))")
     @Mapping(target = "maxPrice", expression = "java(getMaxPrice(product))")
     @Mapping(target = "status", source = "status")
+    @Mapping(target = "averageRating", expression = "java(product.getAverageRating() != null ? product.getAverageRating().doubleValue() : 0.0)")
+    @Mapping(target = "reviewCount", expression = "java(product.getReviewCount() != null ? product.getReviewCount() : 0)")
     @Mapping(target = "variants", expression = "java(variantsToVariantResponseSet(product.getVariants()))")
     ProductDetailResponse toProductDetailResponse(Product product);
 

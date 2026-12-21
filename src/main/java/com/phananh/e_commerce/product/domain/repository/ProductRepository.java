@@ -25,5 +25,7 @@ public interface ProductRepository {
     long count();
 
     Optional<Product> findByProductVariants_Id(Long variantId);
+
+    int applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta);
 }
 

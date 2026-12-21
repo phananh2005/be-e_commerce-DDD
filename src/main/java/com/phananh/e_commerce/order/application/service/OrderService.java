@@ -34,6 +34,8 @@ public interface OrderService {
     OrderDetailResponse getOrderDetailForManagement(String orderUuid);
 
     void updateOrderStatus(String orderUuid, String status, String cancellationReason);
+
+    boolean hasDeliveredOrderContainingVariants(Long userId, java.util.Collection<Long> variantIds);
 }
 
 

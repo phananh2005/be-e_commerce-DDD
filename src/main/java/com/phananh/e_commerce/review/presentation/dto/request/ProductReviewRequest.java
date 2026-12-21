@@ -1,0 +1,19 @@
+package com.phananh.e_commerce.review.presentation.dto.request;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
+public class ProductReviewRequest {
+
+    @NotNull(message = "Rating is required")
+    @Min(value = 1, message = "Rating must be >= 1")
+    @Max(value = 5, message = "Rating must be <= 5")
+    private Integer rating;
+
+    @Size(max = 2000, message = "Comment must be at most 2000 characters")
+    private String comment;
+}

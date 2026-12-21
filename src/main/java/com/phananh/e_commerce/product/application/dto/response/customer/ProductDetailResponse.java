@@ -28,6 +28,8 @@ public class ProductDetailResponse{
     private String categoryName;
     private BigDecimal minPrice;
     private BigDecimal maxPrice;
+    private Double averageRating;
+    private Integer reviewCount;
     private ProductStatus status;
     private Set<ProductVariantDetail> variants;
 

@@ -37,7 +37,8 @@ public class SecurityConfig {
 
     private final String[] CUSTOMER_ENDPOINTS = {
             "/cart-item/**",
-            "/orders/**"
+            "/orders/**",
+            "/reviews/**"
     };
 
     private final String[] PUBLIC_ENDPOINTS = {

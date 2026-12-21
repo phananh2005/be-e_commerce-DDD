@@ -337,4 +337,11 @@ public class OrderServiceImpl implements OrderService {
 
         orderRepository.save(order);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean hasDeliveredOrderContainingVariants(Long userId, Collection<Long> variantIds) {
+        if (userId == null || variantIds == null || variantIds.isEmpty()) return false;
+        return orderItemRepository.existsByUserIdAndStatusAndVariantIdIn(userId, OrderStatus.DELIVERED, variantIds);
+    }
 }

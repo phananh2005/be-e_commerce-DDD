@@ -82,10 +82,32 @@ Table products {
   status product_status [not null]
   category_id bigint [not null]
   brand_id bigint [not null]
+  rating_sum bigint [not null, default: 0]
+  review_count int [not null, default: 0]
+  average_rating decimal(3,2) [not null, default: 0]
   created_by varchar(100)
   created_at datetime
   modified_by varchar(100)
   modified_at datetime
+}
+
+Table product_reviews {
+  id bigint [pk, increment]
+  uuid binary(16) [not null, unique]
+  product_id bigint [not null]
+  user_id bigint [not null]
+  rating int [not null, note: '1..5']
+  comment text
+  version bigint [not null, default: 0]
+  created_by varchar(100)
+  created_at datetime
+  modified_by varchar(100)
+  modified_at datetime
+
+  indexes {
+    (user_id, product_id) [unique]
+    (product_id, created_at)
+  }
 }
 
 Table product_variants {
@@ -170,4 +192,5 @@ Ref: cart_items.variant_id > product_variants.id
 Ref: orders.user_id > users.id
 Ref: order_items.order_id > orders.id
 Ref: order_items.variant_id > product_variants.id
-
+Ref: product_reviews.product_id > products.id
+Ref: product_reviews.user_id > users.id

@@ -16,7 +16,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -35,6 +38,18 @@ public class CustomerProductController {
                 .result(productSummaryResponses)
                 .build();
         return ResponseEntity.ok(response);
+    }
+
+    @Operation(summary = "Gợi ý sản phẩm tương tự",
+            description = "Dùng Elasticsearch more_like_this trên tên + mô tả, ưu tiên cùng danh mục/thương hiệu. size: 1-20, mặc định 8")
+    @GetMapping("/product/{uuid}/similar")
+    public ResponseEntity<ApiResponse<List<ProductSummaryResponse>>> getSimilarProducts(
+            @PathVariable String uuid,
+            @RequestParam(required = false) Integer size) {
+        return ResponseEntity.ok(ApiResponse.<List<ProductSummaryResponse>>builder()
+                .message("Get similar products successfully")
+                .result(customerProductService.getSimilarProducts(uuid, size))
+                .build());
     }
 
     @Operation(summary = "Lấy chi tiết sản phẩm", description = "Lấy thông tin chi tiết của một sản phẩm theo ID bao gồm các biến thể")

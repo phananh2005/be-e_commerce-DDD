@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.*;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
+import org.springframework.data.elasticsearch.core.SearchHit;
 import org.springframework.data.elasticsearch.core.SearchHits;
 import org.springframework.data.elasticsearch.core.query.Criteria;
 import org.springframework.data.elasticsearch.core.query.CriteriaQuery;
@@ -39,6 +40,9 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CustomerProductServiceImpl implements CustomerProductService {
+
+    static int DEFAULT_SIMILAR_SIZE = 8;
+    static int MAX_SIMILAR_SIZE = 20;
 
     ProductRepository productRepository;
     CustomerProductMapper customerProductMapper;
@@ -160,5 +164,65 @@ public class CustomerProductServiceImpl implements CustomerProductService {
         }
 
         return response;
+    }
+
+    @Override
+    public List<ProductSummaryResponse> getSimilarProducts(String uuid, Integer size) {
+        int limit = size == null ? DEFAULT_SIMILAR_SIZE : Math.clamp(size, 1, MAX_SIMILAR_SIZE);
+        ProductDocument source = findDocumentByUuid(uuid);
+        String indexName = elasticsearchOperations.getIndexCoordinatesFor(ProductDocument.class).getIndexName();
+
+        // Tương đồng về nội dung: ES tự lấy các từ "đặc trưng" (TF-IDF) từ name/description của sản phẩm gốc
+        Query moreLikeThis = Query.of(q -> q.moreLikeThis(m -> m
+                .fields("name", "description")
+                .like(l -> l.document(d -> d.index(indexName).id(source.getId())))
+                .minTermFreq(1)          // tên/mô tả ngắn: từ chỉ xuất hiện 1 lần vẫn tính
+                .minDocFreq(2)           // bỏ từ chỉ có ở chính sản phẩm gốc
+                .maxQueryTerms(25)
+                .minimumShouldMatch("30%")
+        ));
+
+        // Ứng viên = giống nội dung HOẶC cùng danh mục (fallback khi mô tả quá ngắn)
+        BoolQuery.Builder candidates = new BoolQuery.Builder()
+                .should(moreLikeThis)
+                .minimumShouldMatch("1");
+        if (source.getCategoryId() != null) {
+            candidates.should(Query.of(q -> q.term(t -> t
+                    .field("categoryId").value(source.getCategoryId()).boost(0.5f))));
+        }
+
+        BoolQuery.Builder bool = new BoolQuery.Builder()
+                .must(Query.of(q -> q.bool(candidates.build())))
+                .filter(Query.of(q -> q.term(t -> t.field("status").value(ProductStatus.ACTIVE.name()))))
+                .mustNot(Query.of(q -> q.ids(i -> i.values(source.getId()))));
+        // Cùng thương hiệu chỉ để đẩy hạng, không đủ điều kiện một mình (tránh gợi ý TV cho điện thoại cùng hãng)
+        if (source.getBrandId() != null) {
+            bool.should(Query.of(q -> q.term(t -> t
+                    .field("brandId").value(source.getBrandId()).boost(0.3f))));
+        }
+
+        NativeQuery query = NativeQuery.builder()
+                .withQuery(Query.of(q -> q.bool(bool.build())))
+                .withPageable(PageRequest.of(0, limit))
+                .build();
+
+        return elasticsearchOperations.search(query, ProductDocument.class).stream()
+                .map(hit -> customerProductMapper.toProductSummaryResponse(hit.getContent()))
+                .collect(Collectors.toList());
+    }
+
+    private ProductDocument findDocumentByUuid(String uuid) {
+        try {
+            java.util.UUID.fromString(uuid);
+        } catch (IllegalArgumentException | NullPointerException e) {
+            throw new AppException(ErrorCode.PRODUCT_NOT_FOUND);
+        }
+        NativeQuery query = NativeQuery.builder()
+                .withQuery(Query.of(q -> q.term(t -> t.field("uuid").value(uuid))))
+                .withMaxResults(1)
+                .build();
+        SearchHit<ProductDocument> hit = elasticsearchOperations.searchOne(query, ProductDocument.class);
+        if (hit == null) throw new AppException(ErrorCode.PRODUCT_NOT_FOUND);
+        return hit.getContent();
     }
 }

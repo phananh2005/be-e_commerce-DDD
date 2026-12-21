@@ -10,4 +10,6 @@ public interface CustomerProductService {
     Page<ProductSummaryResponse> getProductsActiveBySearch(CustomerProductSearchRequest customerProductSearchRequest);
 
     ProductDetailResponse getProductById(String uuid);
+
+    java.util.List<ProductSummaryResponse> getSimilarProducts(String uuid, Integer size);
 }

@@ -6,6 +6,7 @@ import com.github.shyiko.mysql.binlog.event.*;
 import com.github.shyiko.mysql.binlog.event.deserialization.EventDeserializer;
 import com.phananh.e_commerce.product.infrastructure.messaging.ProductEventPublisher;
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -41,6 +42,13 @@ public class MysqlBinlogListener {
     private final Map<Long, String> tableMap = new HashMap<>();
     private List<String> productColumns = new CopyOnWriteArrayList<>();
     private final List<String> transactionBuffer = new ArrayList<>();
+
+    private static final long SHUTDOWN_TIMEOUT_MS = 5_000;
+
+    /** Client binlog và luồng chạy nó; giữ lại để dừng được khi Spring context tắt. */
+    private volatile BinaryLogClient client;
+    private volatile Thread listenerThread;
+    private volatile boolean running;
 
     private void loadProductColumns() {
         log.info("CDC: Đang nạp cấu trúc cột của bảng products...");
@@ -99,7 +107,8 @@ public class MysqlBinlogListener {
         // Load schema lần đầu
         loadProductColumns();
 
-        new Thread(() -> {
+        running = true;
+        listenerThread = new Thread(() -> {
             try {
                 // Parse url: jdbc:mysql://localhost:3306/e_commerce?serverTimezone...
                 String cleanUrl = dbUrl.replace("jdbc:mysql://", "").split("\\?")[0];
@@ -109,6 +118,7 @@ public class MysqlBinlogListener {
                 int port = hostPort.length > 1 ? Integer.parseInt(hostPort[1]) : 3306;
 
                 BinaryLogClient client = new BinaryLogClient(host, port, dbUser, dbPassword);
+                this.client = client;
                 client.setServerId(1001); // Unique server id
 
                 EventDeserializer eventDeserializer = new EventDeserializer();
@@ -134,6 +144,10 @@ public class MysqlBinlogListener {
                 }
 
                 client.registerEventListener(event -> {
+                    // Context đang tắt: không xử lý thêm (JdbcTemplate/RabbitTemplate sắp bị đóng)
+                    if (!running) {
+                        return;
+                    }
                     EventData data = event.getData();
 
                     // Bắt sự kiện XID (Commit Transaction) để đẩy message và lưu Offset
@@ -144,11 +158,15 @@ public class MysqlBinlogListener {
                                 productEventPublisher.publishProductSavedEvent(json);
                             }
                             transactionBuffer.clear();
-                        }
 
-                        String currentFilename = client.getBinlogFilename();
-                        long currentPosition = client.getBinlogPosition();
-                        jdbcTemplate.update("UPDATE binlog_tracking SET binlog_filename = ?, binlog_position = ? WHERE id = 1", currentFilename, currentPosition);
+                            // Chỉ lưu offset sau giao dịch có thay đổi products. Nếu lưu sau MỌI giao dịch,
+                            // chính lệnh UPDATE binlog_tracking này lại sinh giao dịch mới trong binlog
+                            // -> CDC đọc nó -> lại lưu offset -> vòng lặp vô hạn (~100 UPDATE/giây, ES trễ ~30s).
+                            // Khởi động lại sẽ đọc lại các giao dịch không liên quan products từ offset này và bỏ qua chúng.
+                            String currentFilename = client.getBinlogFilename();
+                            long currentPosition = client.getBinlogPosition();
+                            jdbcTemplate.update("UPDATE binlog_tracking SET binlog_filename = ?, binlog_position = ? WHERE id = 1", currentFilename, currentPosition);
+                        }
                     }
                     // Bắt sự kiện Query (BEGIN, DDL)
                     else if (data instanceof QueryEventData queryData) {
@@ -207,11 +225,50 @@ public class MysqlBinlogListener {
 
                 log.info("CDC: Đang kết nối tới MySQL Binlog tại {}:{} ...", host, port);
                 client.connect();
+                log.info("CDC: Đã ngắt kết nối binlog, luồng CDC kết thúc");
             } catch (IOException e) {
-                log.error("CDC: Lỗi kết nối Binlog", e);
+                if (running) {
+                    log.error("CDC: Lỗi kết nối Binlog", e);
+                }
             } catch (Exception e) {
-                log.error("CDC: Lỗi không xác định", e);
+                if (running) {
+                    log.error("CDC: Lỗi không xác định", e);
+                }
             }
-        }).start();
+        }, "cdc-binlog-listener");
+        // Daemon: không giữ JVM sống nếu vì lý do nào đó stop() chưa được gọi
+        listenerThread.setDaemon(true);
+        listenerThread.start();
+    }
+
+    /**
+     * Dừng client binlog khi Spring context tắt (kể cả khi devtools khởi động lại app trong cùng JVM).
+     * Nếu không, luồng cũ vẫn sống: dùng DataSource đã đóng ("Failed to obtain JDBC Connection") và
+     * tranh kết nối binlog với luồng mới cùng server id.
+     */
+    @PreDestroy
+    public void stop() {
+        running = false;
+        BinaryLogClient current = client;
+        if (current != null) {
+            try {
+                current.disconnect();
+            } catch (IOException e) {
+                log.warn("CDC: Lỗi khi ngắt kết nối binlog: {}", e.getMessage());
+            }
+        }
+        Thread thread = listenerThread;
+        if (thread != null && thread.isAlive()) {
+            try {
+                thread.join(SHUTDOWN_TIMEOUT_MS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            if (thread.isAlive()) {
+                log.warn("CDC: Luồng binlog chưa dừng sau {} ms, ngắt luồng", SHUTDOWN_TIMEOUT_MS);
+                thread.interrupt();
+            }
+        }
+        log.info("CDC: Đã dừng binlog listener");
     }
 }

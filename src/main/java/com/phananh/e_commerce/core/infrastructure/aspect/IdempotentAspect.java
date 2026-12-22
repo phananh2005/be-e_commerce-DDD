@@ -44,7 +44,7 @@ public class IdempotentAspect {
 
         String redisKey = IDEMPOTENCY_PREFIX + idempotencyKey;
 
-        IdempotencyCacheData processingData = new IdempotencyCacheData("PROCESSING", null);
+        IdempotencyCacheData processingData = new IdempotencyCacheData("PROCESSING", null, null);
         Boolean isAbsent = redisTemplate.opsForValue().setIfAbsent(redisKey, processingData, idempotent.timeout(), TimeUnit.SECONDS);
 
         if (Boolean.FALSE.equals(isAbsent)) {
@@ -53,7 +53,7 @@ public class IdempotentAspect {
                 if ("PROCESSING".equals(cacheData.getStatus())) {
                     throw new AppException(ErrorCode.CONFLICT);
                 } else if ("DONE".equals(cacheData.getStatus())) {
-                    return cacheData.getResponse();
+                    return ResponseEntity.status(cacheData.getHttpStatus()).body(cacheData.getBody());
                 }
             }
             throw new AppException(ErrorCode.CONFLICT);
@@ -63,10 +63,10 @@ public class IdempotentAspect {
             Object result = joinPoint.proceed();
 
             if (result instanceof ResponseEntity<?> responseEntity) {
-                IdempotencyCacheData doneData = new IdempotencyCacheData("DONE", responseEntity);
+                IdempotencyCacheData doneData = new IdempotencyCacheData("DONE", responseEntity.getStatusCode().value(), responseEntity.getBody());
                 redisTemplate.opsForValue().set(redisKey, doneData, idempotent.timeout(), TimeUnit.SECONDS);
             } else {
-                IdempotencyCacheData doneData = new IdempotencyCacheData("DONE", ResponseEntity.ok(result));
+                IdempotencyCacheData doneData = new IdempotencyCacheData("DONE", 200, result);
                 redisTemplate.opsForValue().set(redisKey, doneData, idempotent.timeout(), TimeUnit.SECONDS);
             }
 

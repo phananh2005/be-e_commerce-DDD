@@ -12,6 +12,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -115,9 +117,11 @@ public interface CustomerProductMapper {
         if (attributes == null) {
             return Set.of();
         }
+        // Same order on every request
         return attributes.stream()
                 .map(this::toAttributeResponse)
-                .collect(Collectors.toSet());
+                .sorted(Comparator.comparing(ProductDetailResponse.ProductVariantDetail.Attribute::getAttributeId, Comparator.nullsLast(Comparator.naturalOrder())))
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 }
 

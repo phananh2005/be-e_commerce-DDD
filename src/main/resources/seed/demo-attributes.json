@@ -1,0 +1,1549 @@
+{
+  "categories": {
+    "Điện thoại": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "12 tháng chính hãng",
+        "Đổi trả": "1 đổi 1 trong 30 ngày"
+      },
+      "products": {
+        "iPhone 5s": {
+          "Màn hình": "4 inch, Retina IPS",
+          "Độ phân giải": "1136 x 640",
+          "Chip xử lý": "Apple A7",
+          "Camera sau": "8MP",
+          "Camera trước": "1.2MP",
+          "Pin": "1560 mAh",
+          "Bảo mật": "Touch ID",
+          "Cổng kết nối": "Lightning",
+          "Trọng lượng": "112 g"
+        },
+        "iPhone 6": {
+          "Màn hình": "4.7 inch, Retina IPS",
+          "Độ phân giải": "1334 x 750",
+          "Chip xử lý": "Apple A8",
+          "Camera sau": "8MP",
+          "Camera trước": "1.2MP",
+          "Pin": "1810 mAh",
+          "Bảo mật": "Touch ID",
+          "Cổng kết nối": "Lightning",
+          "Trọng lượng": "129 g"
+        },
+        "iPhone 13 Pro": {
+          "Màn hình": "6.1 inch, OLED 120Hz",
+          "Độ phân giải": "2532 x 1170",
+          "Chip xử lý": "Apple A15 Bionic",
+          "Camera sau": "3 camera 12MP",
+          "Camera trước": "12MP",
+          "Pin": "3095 mAh",
+          "Bảo mật": "Face ID",
+          "Kháng nước": "IP68",
+          "Cổng kết nối": "Lightning",
+          "Trọng lượng": "204 g"
+        },
+        "iPhone X": {
+          "Màn hình": "5.8 inch, OLED",
+          "Độ phân giải": "2436 x 1125",
+          "Chip xử lý": "Apple A11 Bionic",
+          "Camera sau": "2 camera 12MP",
+          "Camera trước": "7MP",
+          "Pin": "2716 mAh",
+          "Bảo mật": "Face ID",
+          "Kháng nước": "IP67",
+          "Cổng kết nối": "Lightning",
+          "Trọng lượng": "174 g"
+        },
+        "OPPO A57": {
+          "Màn hình": "6.56 inch, IPS LCD",
+          "Độ phân giải": "1612 x 720",
+          "Chip xử lý": "MediaTek Helio G35",
+          "Camera sau": "13MP + 2MP",
+          "Camera trước": "8MP",
+          "Pin": "5000 mAh",
+          "Sạc nhanh": "33W",
+          "Bảo mật": "Vân tay cạnh bên",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "187 g"
+        },
+        "OPPO F19 Pro+": {
+          "Màn hình": "6.43 inch, AMOLED",
+          "Độ phân giải": "2400 x 1080",
+          "Chip xử lý": "MediaTek Dimensity 800U",
+          "Camera sau": "48MP + 8MP + 2MP + 2MP",
+          "Camera trước": "16MP",
+          "Pin": "4310 mAh",
+          "Sạc nhanh": "50W",
+          "Bảo mật": "Vân tay dưới màn hình",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "173 g"
+        },
+        "OPPO K1": {
+          "Màn hình": "6.4 inch, AMOLED",
+          "Độ phân giải": "2340 x 1080",
+          "Chip xử lý": "Snapdragon 660",
+          "Camera sau": "16MP + 2MP",
+          "Camera trước": "25MP",
+          "Pin": "3600 mAh",
+          "Bảo mật": "Vân tay dưới màn hình",
+          "Cổng kết nối": "Micro USB",
+          "Trọng lượng": "156 g"
+        },
+        "Realme C35": {
+          "Màn hình": "6.6 inch, IPS LCD",
+          "Độ phân giải": "2408 x 1080",
+          "Chip xử lý": "Unisoc T616",
+          "Camera sau": "50MP + 2MP + 0.3MP",
+          "Camera trước": "8MP",
+          "Pin": "5000 mAh",
+          "Sạc nhanh": "18W",
+          "Bảo mật": "Vân tay cạnh bên",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "189 g"
+        },
+        "Realme X": {
+          "Màn hình": "6.53 inch, AMOLED",
+          "Độ phân giải": "2340 x 1080",
+          "Chip xử lý": "Snapdragon 710",
+          "Camera sau": "48MP + 5MP",
+          "Camera trước": "16MP thò thụt",
+          "Pin": "3765 mAh",
+          "Sạc nhanh": "20W",
+          "Bảo mật": "Vân tay dưới màn hình",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "191 g"
+        },
+        "Realme XT": {
+          "Màn hình": "6.4 inch, Super AMOLED",
+          "Độ phân giải": "2340 x 1080",
+          "Chip xử lý": "Snapdragon 712",
+          "Camera sau": "64MP + 8MP + 2MP + 2MP",
+          "Camera trước": "16MP",
+          "Pin": "4000 mAh",
+          "Sạc nhanh": "20W",
+          "Bảo mật": "Vân tay dưới màn hình",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "183 g"
+        },
+        "Samsung Galaxy S7": {
+          "Màn hình": "5.1 inch, Super AMOLED",
+          "Độ phân giải": "2560 x 1440",
+          "Camera sau": "12MP",
+          "Camera trước": "5MP",
+          "Pin": "3000 mAh",
+          "Bảo mật": "Vân tay nút Home",
+          "Kháng nước": "IP68",
+          "Cổng kết nối": "Micro USB",
+          "Trọng lượng": "152 g"
+        },
+        "Samsung Galaxy S8": {
+          "Màn hình": "5.8 inch, Super AMOLED",
+          "Độ phân giải": "2960 x 1440",
+          "Camera sau": "12MP",
+          "Camera trước": "8MP",
+          "Pin": "3000 mAh",
+          "Bảo mật": "Vân tay mặt lưng, quét mống mắt",
+          "Kháng nước": "IP68",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "155 g"
+        },
+        "Samsung Galaxy S10": {
+          "Màn hình": "6.1 inch, Dynamic AMOLED",
+          "Độ phân giải": "3040 x 1440",
+          "Camera sau": "12MP + 12MP + 16MP",
+          "Camera trước": "10MP",
+          "Pin": "3400 mAh",
+          "Bảo mật": "Vân tay siêu âm dưới màn hình",
+          "Kháng nước": "IP68",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "157 g"
+        },
+        "vivo S1": {
+          "Màn hình": "6.38 inch, Super AMOLED",
+          "Độ phân giải": "2340 x 1080",
+          "Chip xử lý": "MediaTek Helio P65",
+          "Camera sau": "16MP + 8MP + 2MP",
+          "Camera trước": "32MP",
+          "Pin": "4500 mAh",
+          "Sạc nhanh": "18W",
+          "Bảo mật": "Vân tay dưới màn hình",
+          "Trọng lượng": "179 g"
+        },
+        "vivo V9": {
+          "Màn hình": "6.3 inch, IPS LCD",
+          "Độ phân giải": "2280 x 1080",
+          "Chip xử lý": "Snapdragon 626",
+          "Camera sau": "16MP + 5MP",
+          "Camera trước": "24MP",
+          "Pin": "3260 mAh",
+          "Bảo mật": "Vân tay mặt lưng",
+          "Cổng kết nối": "Micro USB",
+          "Trọng lượng": "150 g"
+        },
+        "vivo X21": {
+          "Màn hình": "6.28 inch, Super AMOLED",
+          "Độ phân giải": "2280 x 1080",
+          "Chip xử lý": "Snapdragon 660",
+          "Camera sau": "12MP + 5MP",
+          "Camera trước": "12MP",
+          "Pin": "3200 mAh",
+          "Bảo mật": "Vân tay dưới màn hình",
+          "Cổng kết nối": "Micro USB",
+          "Trọng lượng": "156 g"
+        }
+      }
+    },
+    "Laptop": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "24 tháng chính hãng",
+        "Đổi trả": "1 đổi 1 trong 15 ngày"
+      },
+      "products": {
+        "MacBook Pro 14 inch": {
+          "Màn hình": "14.2 inch, Liquid Retina XDR",
+          "Độ phân giải": "3024 x 1964",
+          "Chip xử lý": "Apple Silicon",
+          "Hệ điều hành": "macOS",
+          "Cổng kết nối": "Thunderbolt 4, HDMI, thẻ SD, MagSafe 3",
+          "Pin": "70 Wh",
+          "Trọng lượng": "1.6 kg"
+        },
+        "ASUS Zenbook Pro Duo": {
+          "Màn hình": "15.6 inch, OLED 4K cảm ứng",
+          "Độ phân giải": "3840 x 2160",
+          "Màn hình phụ": "ScreenPad Plus 14 inch",
+          "Chip xử lý": "Intel Core",
+          "Hệ điều hành": "Windows",
+          "Pin": "71 Wh",
+          "Trọng lượng": "2.5 kg"
+        },
+        "Huawei MateBook X Pro": {
+          "Màn hình": "13.9 inch, cảm ứng",
+          "Độ phân giải": "3000 x 2000",
+          "Chip xử lý": "Intel Core",
+          "Hệ điều hành": "Windows",
+          "Chất liệu vỏ": "Kim loại nguyên khối",
+          "Trọng lượng": "1.33 kg"
+        },
+        "Lenovo Yoga 920": {
+          "Màn hình": "13.9 inch, cảm ứng",
+          "Chip xử lý": "Intel Core",
+          "Hệ điều hành": "Windows",
+          "Kiểu dáng": "2-in-1, xoay gập 360 độ",
+          "Bút cảm ứng": "Có hỗ trợ",
+          "Trọng lượng": "1.37 kg"
+        },
+        "Dell XPS 13 9300": {
+          "Màn hình": "13.4 inch, InfinityEdge",
+          "Chip xử lý": "Intel Core thế hệ 10",
+          "Hệ điều hành": "Windows",
+          "Chất liệu vỏ": "Nhôm",
+          "Cổng kết nối": "Thunderbolt 3, microSD",
+          "Pin": "52 Wh",
+          "Trọng lượng": "1.2 kg"
+        }
+      }
+    },
+    "Máy tính bảng": {
+      "common": {
+        "Kết nối": "Wi-Fi",
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "12 tháng chính hãng",
+        "Đổi trả": "1 đổi 1 trong 30 ngày"
+      },
+      "products": {
+        "iPad mini 2021": {
+          "Màn hình": "8.3 inch, Liquid Retina",
+          "Độ phân giải": "2266 x 1488",
+          "Chip xử lý": "Apple A15 Bionic",
+          "Camera sau": "12MP",
+          "Camera trước": "12MP",
+          "Hệ điều hành": "iPadOS",
+          "Bút cảm ứng": "Apple Pencil 2",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "293 g"
+        },
+        "Samsung Galaxy Tab S8+": {
+          "Màn hình": "12.4 inch, Super AMOLED 120Hz",
+          "Độ phân giải": "2800 x 1752",
+          "Chip xử lý": "Snapdragon 8 Gen 1",
+          "Camera sau": "13MP + 6MP",
+          "Camera trước": "12MP",
+          "Pin": "10090 mAh",
+          "Hệ điều hành": "Android",
+          "Bút cảm ứng": "S Pen kèm máy",
+          "Cổng kết nối": "USB-C",
+          "Trọng lượng": "567 g"
+        },
+        "Samsung Galaxy Tab": {
+          "Hệ điều hành": "Android",
+          "Âm thanh": "Loa kép, âm thanh vòm",
+          "Nhu cầu sử dụng": "Giải trí, học tập"
+        }
+      }
+    },
+    "Âm thanh": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "12 tháng chính hãng",
+        "Đổi trả": "1 đổi 1 trong 15 ngày"
+      },
+      "products": {
+        "AirPods": {
+          "Loại sản phẩm": "Tai nghe true wireless",
+          "Kết nối": "Bluetooth",
+          "Kiểu đeo": "Nhét tai dạng mở",
+          "Micro": "Có",
+          "Tương thích": "iPhone, iPad, Mac",
+          "Phụ kiện kèm theo": "Hộp sạc"
+        },
+        "AirPods Max": {
+          "Loại sản phẩm": "Tai nghe chụp tai",
+          "Kết nối": "Bluetooth",
+          "Chống ồn": "Chủ động (ANC)",
+          "Thời lượng pin": "20 giờ",
+          "Chip xử lý": "Apple H1",
+          "Micro": "Có",
+          "Trọng lượng": "384.8 g"
+        },
+        "Beats Flex": {
+          "Loại sản phẩm": "Tai nghe vòng cổ",
+          "Kết nối": "Bluetooth",
+          "Thời lượng pin": "12 giờ",
+          "Chip xử lý": "Apple W1",
+          "Cổng kết nối": "USB-C",
+          "Micro": "Có",
+          "Tính năng": "Tự ngắt nhạc bằng nam châm"
+        },
+        "Amazon Echo Plus": {
+          "Loại sản phẩm": "Loa thông minh",
+          "Kết nối": "Wi-Fi, Bluetooth, Zigbee",
+          "Trợ lý ảo": "Alexa",
+          "Nguồn điện": "Cắm điện trực tiếp",
+          "Tính năng": "Hub nhà thông minh"
+        },
+        "HomePod mini": {
+          "Loại sản phẩm": "Loa thông minh",
+          "Kết nối": "Wi-Fi, Bluetooth",
+          "Trợ lý ảo": "Siri",
+          "Âm thanh": "360 độ",
+          "Chip xử lý": "Apple S5",
+          "Nguồn điện": "Cắm điện trực tiếp",
+          "Trọng lượng": "345 g"
+        }
+      }
+    },
+    "Đồng hồ thông minh": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "12 tháng chính hãng",
+        "Đổi trả": "1 đổi 1 trong 15 ngày"
+      },
+      "products": {
+        "Apple Watch Series 4": {
+          "Màn hình": "OLED Retina",
+          "Chip xử lý": "Apple S4",
+          "Kết nối": "GPS, Wi-Fi, Bluetooth",
+          "Chống nước": "50 m",
+          "Theo dõi sức khỏe": "Nhịp tim, điện tâm đồ",
+          "Tính năng": "Phát hiện té ngã",
+          "Thời lượng pin": "18 giờ",
+          "Tương thích": "iPhone",
+          "Chất liệu dây": "Cao su"
+        }
+      }
+    },
+    "Phụ kiện": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "6 tháng",
+        "Đổi trả": "Đổi mới trong 7 ngày"
+      },
+      "products": {
+        "Đế sạc không dây AirPower": {
+          "Loại sản phẩm": "Đế sạc không dây",
+          "Chuẩn sạc": "Qi",
+          "Tương thích": "iPhone, Apple Watch, AirPods",
+          "Kiểu dáng": "Phẳng, đặt bàn"
+        },
+        "Củ sạc iPhone 20W": {
+          "Loại sản phẩm": "Củ sạc",
+          "Công suất": "20W",
+          "Cổng kết nối": "USB-C",
+          "Chuẩn sạc": "USB Power Delivery",
+          "Tương thích": "iPhone, iPad"
+        },
+        "Pin sạc MagSafe": {
+          "Loại sản phẩm": "Pin dự phòng không dây",
+          "Chuẩn sạc": "MagSafe",
+          "Cổng kết nối": "Lightning",
+          "Kiểu gắn": "Hít nam châm",
+          "Tương thích": "iPhone 12 trở lên"
+        },
+        "Ốp lưng iPhone 12 MagSafe": {
+          "Loại sản phẩm": "Ốp lưng",
+          "Chất liệu": "Silicone",
+          "Tương thích": "iPhone 12",
+          "Chuẩn sạc": "MagSafe"
+        },
+        "Gậy monopod": {
+          "Loại sản phẩm": "Gậy chống một chân",
+          "Tương thích": "Điện thoại, máy ảnh",
+          "Kiểu dáng": "Thu gọn được"
+        },
+        "Đèn selfie kẹp điện thoại": {
+          "Loại sản phẩm": "Đèn trợ sáng",
+          "Loại bóng": "LED",
+          "Chế độ sáng": "3 chế độ",
+          "Kiểu gắn": "Kẹp",
+          "Tương thích": "Mọi điện thoại"
+        },
+        "Gậy chụp ảnh selfie": {
+          "Loại sản phẩm": "Gậy selfie",
+          "Kết nối": "Bluetooth",
+          "Phụ kiện kèm theo": "Remote chụp ảnh",
+          "Kiểu dáng": "Gấp gọn"
+        },
+        "Chân máy quay studio": {
+          "Loại sản phẩm": "Chân máy quay",
+          "Nhu cầu sử dụng": "Studio, truyền hình",
+          "Tương thích": "Máy quay chuyên nghiệp"
+        }
+      }
+    },
+    "Làm đẹp": {
+      "common": {
+        "Tình trạng": "Mới 100%, nguyên seal",
+        "Đổi trả": "7 ngày khi còn nguyên seal"
+      },
+      "products": {
+        "Mascara Essence Lash Princess": {
+          "Loại sản phẩm": "Mascara",
+          "Công dụng": "Làm dày và dài mi",
+          "Độ bền màu": "Lâu trôi",
+          "Cam kết": "Không thử nghiệm trên động vật",
+          "Cách dùng": "Chải từ gốc đến ngọn mi"
+        },
+        "Bảng phấn mắt kèm gương": {
+          "Loại sản phẩm": "Phấn mắt",
+          "Dạng sản phẩm": "Phấn nén",
+          "Tông màu": "Trung tính đến nổi bật",
+          "Phụ kiện kèm theo": "Gương"
+        },
+        "Phấn phủ dạng hộp Velvet Touch": {
+          "Loại sản phẩm": "Phấn phủ",
+          "Công dụng": "Kiềm dầu, cố định lớp nền",
+          "Hiệu ứng": "Mờ lì tự nhiên",
+          "Cách dùng": "Phủ sau lớp nền"
+        },
+        "Son thỏi màu đỏ Chic Cosmetics": {
+          "Loại sản phẩm": "Son thỏi",
+          "Độ bền màu": "Nhiều giờ",
+          "Công dụng": "Trang điểm môi",
+          "Kiểu dáng": "Thỏi vặn"
+        },
+        "Sơn móng tay màu đỏ Nail Couture": {
+          "Loại sản phẩm": "Sơn móng tay",
+          "Hiệu ứng": "Bóng",
+          "Độ bền màu": "Đến một tuần",
+          "Tính năng": "Nhanh khô"
+        },
+        "Nước rửa tay Attitude Super Leaves": {
+          "Loại sản phẩm": "Nước rửa tay",
+          "Thành phần": "Chiết xuất thực vật",
+          "Hương liệu": "Không hương liệu tổng hợp",
+          "Loại da": "Mọi loại da",
+          "Dạng sản phẩm": "Chai vòi nhấn"
+        },
+        "Sữa tắm Olay Ultra Moisture bơ hạt mỡ": {
+          "Loại sản phẩm": "Sữa tắm",
+          "Thành phần": "Bơ hạt mỡ",
+          "Công dụng": "Dưỡng ẩm sâu",
+          "Loại da": "Da khô, da thường",
+          "Dạng sản phẩm": "Chai"
+        },
+        "Sữa dưỡng thể và mặt Vaseline Men": {
+          "Loại sản phẩm": "Sữa dưỡng thể",
+          "Đối tượng": "Nam",
+          "Công dụng": "Dưỡng ẩm mặt và cơ thể",
+          "Tính năng": "Thấm nhanh, không bết dính"
+        }
+      }
+    },
+    "Nước hoa": {
+      "common": {
+        "Tình trạng": "Mới 100%, nguyên seal",
+        "Cam kết": "Chính hãng, hoàn tiền 200% nếu là hàng giả",
+        "Đổi trả": "7 ngày khi còn nguyên seal"
+      },
+      "products": {
+        "Nước hoa Calvin Klein CK One": {
+          "Nồng độ": "Eau de Toilette (EDT)",
+          "Đối tượng": "Unisex",
+          "Nhóm hương": "Cam chanh tươi mát",
+          "Dịp sử dụng": "Hằng ngày"
+        },
+        "Nước hoa Chanel Coco Noir EDP": {
+          "Nồng độ": "Eau de Parfum (EDP)",
+          "Đối tượng": "Nữ",
+          "Nhóm hương": "Hoa cỏ phương Đông",
+          "Hương chính": "Hoa hồng, hoắc hương, trầm hương",
+          "Dịp sử dụng": "Buổi tối, dự tiệc"
+        },
+        "Nước hoa Dior J'adore": {
+          "Đối tượng": "Nữ",
+          "Nhóm hương": "Hoa cỏ",
+          "Hương chính": "Hoa nhài, hoa hồng, ngọc lan tây",
+          "Dịp sử dụng": "Đi làm, dự tiệc"
+        },
+        "Nước hoa Dolce & Gabbana Dolce Shine EDP": {
+          "Nồng độ": "Eau de Parfum (EDP)",
+          "Đối tượng": "Nữ",
+          "Nhóm hương": "Hoa cỏ trái cây",
+          "Hương chính": "Xoài, hoa nhài, gỗ vàng",
+          "Dịp sử dụng": "Ban ngày, dạo phố"
+        },
+        "Nước hoa Gucci Bloom EDP": {
+          "Nồng độ": "Eau de Parfum (EDP)",
+          "Đối tượng": "Nữ",
+          "Nhóm hương": "Hoa trắng",
+          "Dịp sử dụng": "Đi làm, hẹn hò"
+        }
+      }
+    },
+    "Nội thất": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Lắp đặt": "Có hỗ trợ",
+        "Bảo hành": "24 tháng (kết cấu)",
+        "Đổi trả": "7 ngày nếu lỗi sản xuất hoặc vận chuyển"
+      },
+      "products": {
+        "Giường ngủ Annibale Colombo": {
+          "Loại sản phẩm": "Giường đôi",
+          "Chất liệu khung": "Gỗ",
+          "Đầu giường": "Bọc nệm",
+          "Phong cách": "Cổ điển Ý",
+          "Không gian": "Phòng ngủ"
+        },
+        "Sofa Annibale Colombo": {
+          "Loại sản phẩm": "Sofa",
+          "Chất liệu bọc": "Vải",
+          "Phong cách": "Cổ điển Ý",
+          "Không gian": "Phòng khách"
+        },
+        "Tủ đầu giường gỗ anh đào châu Phi": {
+          "Loại sản phẩm": "Tủ đầu giường",
+          "Chất liệu": "Gỗ anh đào",
+          "Ngăn chứa": "Ngăn kéo",
+          "Không gian": "Phòng ngủ"
+        },
+        "Ghế họp Knoll Saarinen Executive": {
+          "Loại sản phẩm": "Ghế phòng họp",
+          "Phong cách": "Hiện đại giữa thế kỷ",
+          "Đệm ngồi": "Có",
+          "Không gian": "Văn phòng, phòng họp"
+        },
+        "Tủ lavabo gỗ kèm gương phòng tắm": {
+          "Loại sản phẩm": "Tủ lavabo",
+          "Chất liệu": "Gỗ",
+          "Phụ kiện kèm theo": "Gương",
+          "Không gian": "Phòng tắm"
+        }
+      }
+    },
+    "Bách hóa": {
+      "common": {
+        "Đổi trả": "Đổi mới trong 24 giờ nếu hư hỏng khi nhận",
+        "Giao hàng": "Giao nhanh 2 giờ tại nội thành"
+      },
+      "products": {
+        "Táo đỏ nhập khẩu": {
+          "Loại sản phẩm": "Trái cây tươi",
+          "Vị": "Giòn, ngọt",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Ăn tươi, ép nước"
+        },
+        "Thịt bò bít tết": {
+          "Loại sản phẩm": "Thịt tươi",
+          "Phần thịt": "Thăn bò",
+          "Bảo quản": "0–4°C hoặc cấp đông",
+          "Cách dùng": "Áp chảo, nướng"
+        },
+        "Thức ăn hạt cho mèo": {
+          "Loại sản phẩm": "Thức ăn khô",
+          "Đối tượng": "Mèo trưởng thành",
+          "Thành phần": "Bổ sung taurine",
+          "Bảo quản": "Nơi khô ráo, kín miệng túi"
+        },
+        "Thịt gà tươi": {
+          "Loại sản phẩm": "Thịt tươi",
+          "Sơ chế": "Đã làm sạch",
+          "Đóng gói": "Khay",
+          "Bảo quản": "0–4°C hoặc cấp đông",
+          "Cách dùng": "Luộc, chiên, nướng"
+        },
+        "Dầu ăn thực vật": {
+          "Loại sản phẩm": "Dầu ăn tinh luyện",
+          "Cholesterol": "Không",
+          "Bảo quản": "Nơi khô ráo, tránh nắng",
+          "Cách dùng": "Chiên, xào"
+        },
+        "Dưa leo": {
+          "Loại sản phẩm": "Rau củ tươi",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Ăn sống, salad, nước ép"
+        },
+        "Thức ăn hạt cho chó": {
+          "Loại sản phẩm": "Thức ăn khô",
+          "Đối tượng": "Chó trưởng thành",
+          "Công dụng": "Mượt lông, tốt cho tiêu hóa",
+          "Bảo quản": "Nơi khô ráo, kín miệng túi"
+        },
+        "Trứng gà": {
+          "Loại sản phẩm": "Trứng tươi",
+          "Sơ chế": "Đã làm sạch vỏ",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Luộc, chiên, làm bánh"
+        },
+        "Cá phi lê cắt khúc": {
+          "Loại sản phẩm": "Cá tươi",
+          "Sơ chế": "Đã làm sạch xương",
+          "Bảo quản": "0–4°C hoặc cấp đông",
+          "Cách dùng": "Chiên, kho, hấp"
+        },
+        "Ớt chuông xanh": {
+          "Loại sản phẩm": "Rau củ tươi",
+          "Vị": "Giòn, thanh",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Xào, salad"
+        },
+        "Ớt xanh": {
+          "Loại sản phẩm": "Rau củ tươi",
+          "Vị": "Cay nồng",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Gia vị, nước chấm"
+        },
+        "Mật ong nguyên chất": {
+          "Loại sản phẩm": "Mật ong",
+          "Thành phần": "100% mật ong",
+          "Bảo quản": "Nơi khô ráo, tránh nắng",
+          "Lưu ý": "Không dùng cho trẻ dưới 1 tuổi",
+          "Cách dùng": "Pha nước, làm bánh"
+        },
+        "Kem lạnh hộp": {
+          "Loại sản phẩm": "Kem",
+          "Đóng gói": "Hộp",
+          "Bảo quản": "Dưới -18°C",
+          "Cách dùng": "Dùng ngay khi lấy khỏi ngăn đá"
+        },
+        "Nước ép trái cây": {
+          "Loại sản phẩm": "Nước ép",
+          "Đường": "Không thêm đường",
+          "Bảo quản": "Ngăn mát sau khi mở nắp",
+          "Cách dùng": "Lắc đều, uống lạnh"
+        },
+        "Kiwi xanh": {
+          "Loại sản phẩm": "Trái cây tươi",
+          "Vị": "Chua ngọt",
+          "Dinh dưỡng": "Giàu vitamin C, chất xơ",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Ăn tươi, sinh tố"
+        },
+        "Chanh vàng": {
+          "Loại sản phẩm": "Trái cây tươi",
+          "Vị": "Chua, thơm tinh dầu",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Pha đồ uống, nấu ăn"
+        },
+        "Sữa tươi tiệt trùng": {
+          "Loại sản phẩm": "Sữa tiệt trùng",
+          "Đường": "Ít đường",
+          "Dinh dưỡng": "Bổ sung canxi",
+          "Bảo quản": "Ngăn mát sau khi mở hộp"
+        },
+        "Dâu tằm": {
+          "Loại sản phẩm": "Trái cây tươi",
+          "Vị": "Chua ngọt",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Ăn tươi, ngâm siro"
+        },
+        "Cà phê Nescafé": {
+          "Loại sản phẩm": "Cà phê hòa tan",
+          "Bảo quản": "Nơi khô ráo, đậy kín nắp",
+          "Cách dùng": "Pha với nước nóng"
+        },
+        "Khoai tây": {
+          "Loại sản phẩm": "Rau củ tươi",
+          "Ruột": "Vàng, bở",
+          "Bảo quản": "Nơi thoáng mát, tránh nắng",
+          "Cách dùng": "Chiên, nướng, nấu súp"
+        },
+        "Bột protein whey": {
+          "Loại sản phẩm": "Thực phẩm bổ sung",
+          "Thành phần": "Whey protein",
+          "Công dụng": "Hỗ trợ phục hồi cơ bắp",
+          "Đối tượng": "Người tập luyện",
+          "Bảo quản": "Nơi khô ráo, đậy kín nắp"
+        },
+        "Hành tím": {
+          "Loại sản phẩm": "Gia vị tươi",
+          "Bảo quản": "Nơi thoáng mát, khô ráo",
+          "Cách dùng": "Phi thơm, nêm nếm"
+        },
+        "Gạo thơm": {
+          "Loại sản phẩm": "Gạo trắng",
+          "Hạt gạo": "Hạt dài",
+          "Đặc điểm cơm": "Dẻo mềm, thơm",
+          "Bảo quản": "Nơi khô ráo, đậy kín"
+        },
+        "Nước ngọt có ga": {
+          "Loại sản phẩm": "Nước giải khát",
+          "Ga": "Có",
+          "Bảo quản": "Nơi khô ráo, tránh nắng",
+          "Cách dùng": "Ngon hơn khi uống lạnh"
+        },
+        "Dâu tây": {
+          "Loại sản phẩm": "Trái cây tươi",
+          "Vị": "Thơm, ngọt",
+          "Đóng gói": "Hộp chống dập",
+          "Bảo quản": "Ngăn mát tủ lạnh",
+          "Cách dùng": "Ăn tươi, sinh tố, làm bánh"
+        },
+        "Khăn giấy hộp": {
+          "Loại sản phẩm": "Khăn giấy rút",
+          "Tính năng": "Mềm, dai, không bụi giấy",
+          "Đóng gói": "Hộp",
+          "Bảo quản": "Nơi khô ráo"
+        },
+        "Nước suối đóng chai": {
+          "Loại sản phẩm": "Nước uống tinh khiết",
+          "Ga": "Không",
+          "Đóng gói": "Chai",
+          "Bảo quản": "Nơi thoáng mát, tránh nắng"
+        }
+      }
+    },
+    "Trang trí nhà cửa": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "3 tháng",
+        "Đổi trả": "7 ngày nếu vỡ, hỏng khi nhận"
+      },
+      "products": {
+        "Xích đu trang trí": {
+          "Loại sản phẩm": "Xích đu",
+          "Chất liệu": "Mây",
+          "Không gian": "Ban công, sân vườn",
+          "Phong cách": "Thư giãn, gần thiên nhiên"
+        },
+        "Khung ảnh cây gia đình": {
+          "Loại sản phẩm": "Khung ảnh",
+          "Kiểu dáng": "Cây gia phả, nhiều ô",
+          "Không gian": "Phòng khách",
+          "Dịp sử dụng": "Trang trí, quà tặng"
+        },
+        "Chậu cây cảnh trang trí": {
+          "Loại sản phẩm": "Cây giả kèm chậu",
+          "Chăm sóc": "Không cần tưới",
+          "Không gian": "Bàn làm việc, phòng khách",
+          "Vệ sinh": "Lau bụi bằng khăn ẩm"
+        },
+        "Chậu trồng cây": {
+          "Loại sản phẩm": "Chậu cây",
+          "Phong cách": "Tối giản",
+          "Phù hợp": "Cây để bàn, cây nội thất",
+          "Không gian": "Trong nhà"
+        },
+        "Đèn bàn": {
+          "Loại sản phẩm": "Đèn bàn",
+          "Chất liệu chụp đèn": "Vải",
+          "Ánh sáng": "Dịu nhẹ",
+          "Không gian": "Phòng ngủ, góc đọc sách",
+          "Nguồn điện": "Cắm điện trực tiếp"
+        }
+      }
+    },
+    "Đồ dùng nhà bếp": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "6 tháng",
+        "Đổi trả": "7 ngày nếu lỗi sản xuất"
+      },
+      "products": {
+        "Sạn tre": {
+          "Loại sản phẩm": "Sạn",
+          "Chất liệu": "Tre tự nhiên",
+          "Tương thích": "Chảo chống dính",
+          "Vệ sinh": "Rửa tay, để khô"
+        },
+        "Cốc nhôm đen": {
+          "Loại sản phẩm": "Cốc",
+          "Chất liệu": "Nhôm",
+          "Nhu cầu sử dụng": "Dã ngoại, gia đình",
+          "Lưu ý": "Không dùng trong lò vi sóng"
+        },
+        "Phới lồng đánh trứng": {
+          "Loại sản phẩm": "Phới lồng",
+          "Chất liệu": "Inox",
+          "Công dụng": "Đánh trứng, đánh kem",
+          "Vệ sinh": "Rửa tay hoặc máy rửa bát"
+        },
+        "Máy xay sinh tố": {
+          "Loại sản phẩm": "Máy xay",
+          "Công dụng": "Xay đá, trái cây",
+          "Nguồn điện": "Cắm điện trực tiếp",
+          "Vệ sinh": "Cối tháo rời"
+        },
+        "Chảo xào thép carbon": {
+          "Loại sản phẩm": "Chảo xào",
+          "Chất liệu": "Thép carbon",
+          "Kiểu dáng": "Lòng sâu",
+          "Vệ sinh": "Rửa tay, lau khô, thoa dầu"
+        },
+        "Thớt gỗ": {
+          "Loại sản phẩm": "Thớt",
+          "Chất liệu": "Gỗ nguyên khối",
+          "Vệ sinh": "Rửa tay, phơi khô",
+          "Lưu ý": "Không ngâm nước lâu"
+        },
+        "Dụng cụ vắt cam màu vàng": {
+          "Loại sản phẩm": "Dụng cụ vắt cam",
+          "Màu sắc": "Vàng",
+          "Cách dùng": "Vắt tay",
+          "Công dụng": "Vắt cam, chanh"
+        },
+        "Dụng cụ cắt trứng": {
+          "Loại sản phẩm": "Dụng cụ cắt trứng",
+          "Công dụng": "Cắt lát trứng luộc",
+          "Cách dùng": "Thủ công",
+          "Vệ sinh": "Rửa tay"
+        },
+        "Bếp điện đơn": {
+          "Loại sản phẩm": "Bếp điện",
+          "Số vùng nấu": "1",
+          "Điều khiển": "Chỉnh nhiệt độ",
+          "Nguồn điện": "Cắm điện trực tiếp",
+          "Vệ sinh": "Lau khi bếp đã nguội"
+        },
+        "Rây lọc lưới mịn": {
+          "Loại sản phẩm": "Rây lọc",
+          "Chất liệu": "Inox",
+          "Kiểu dáng": "Lưới mịn",
+          "Công dụng": "Lọc bột, nước dùng, trà"
+        },
+        "Bộ nĩa inox": {
+          "Loại sản phẩm": "Nĩa",
+          "Chất liệu": "Inox",
+          "Vệ sinh": "Rửa tay hoặc máy rửa bát",
+          "Tính năng": "Không gỉ"
+        },
+        "Ly thủy tinh": {
+          "Loại sản phẩm": "Ly",
+          "Chất liệu": "Thủy tinh",
+          "Kiểu dáng": "Trong suốt",
+          "Công dụng": "Uống nước, nước ép"
+        },
+        "Dụng cụ bào sợi màu đen": {
+          "Loại sản phẩm": "Dụng cụ bào",
+          "Màu sắc": "Đen",
+          "Công dụng": "Bào rau củ, phô mai",
+          "Kiểu dáng": "Nhiều mặt cắt"
+        },
+        "Máy xay cầm tay": {
+          "Loại sản phẩm": "Máy xay cầm tay",
+          "Công dụng": "Xay súp, sinh tố, đánh trứng",
+          "Nguồn điện": "Cắm điện trực tiếp",
+          "Vệ sinh": "Đầu xay tháo rời"
+        },
+        "Khay làm đá": {
+          "Loại sản phẩm": "Khay đá",
+          "Chất liệu": "Silicone",
+          "Phụ kiện kèm theo": "Nắp đậy",
+          "Tính năng": "Dễ lấy đá"
+        },
+        "Rây bột nhà bếp": {
+          "Loại sản phẩm": "Rây bột",
+          "Chất liệu": "Inox",
+          "Công dụng": "Làm bánh, lọc thực phẩm",
+          "Kiểu dáng": "Có tay cầm"
+        },
+        "Dao bếp": {
+          "Loại sản phẩm": "Dao",
+          "Chất liệu": "Thép không gỉ",
+          "Cán cầm": "Chống trượt",
+          "Vệ sinh": "Rửa tay, lau khô",
+          "Lưu ý": "Để xa tầm tay trẻ em"
+        },
+        "Hộp cơm giữ nhiệt": {
+          "Loại sản phẩm": "Hộp cơm",
+          "Kiểu dáng": "Nhiều ngăn",
+          "Tính năng": "Kín khí, giữ nhiệt",
+          "Nhu cầu sử dụng": "Đi làm, đi học"
+        },
+        "Lò vi sóng": {
+          "Loại sản phẩm": "Lò vi sóng",
+          "Chức năng": "Hâm nóng, rã đông",
+          "Nguồn điện": "Cắm điện trực tiếp",
+          "Lưu ý": "Không dùng với đồ kim loại"
+        },
+        "Giá treo cốc": {
+          "Loại sản phẩm": "Giá treo",
+          "Công dụng": "Treo và làm khô cốc",
+          "Tính năng": "Tiết kiệm diện tích",
+          "Không gian": "Bếp, quầy bar"
+        },
+        "Chảo chống dính": {
+          "Loại sản phẩm": "Chảo",
+          "Bề mặt": "Chống dính",
+          "Loại bếp": "Mọi loại bếp, kể cả bếp từ",
+          "Vệ sinh": "Rửa bằng miếng mềm"
+        },
+        "Đĩa sứ": {
+          "Loại sản phẩm": "Đĩa",
+          "Chất liệu": "Sứ tráng men",
+          "Màu sắc": "Trắng",
+          "Tính năng": "Dùng được trong lò vi sóng"
+        },
+        "Kẹp gắp thức ăn màu đỏ": {
+          "Loại sản phẩm": "Kẹp gắp",
+          "Đầu kẹp": "Silicone chịu nhiệt",
+          "Màu sắc": "Đỏ",
+          "Công dụng": "Nướng, trộn salad"
+        },
+        "Nồi inox nắp kính": {
+          "Loại sản phẩm": "Nồi",
+          "Chất liệu": "Inox",
+          "Nắp nồi": "Kính cường lực",
+          "Vệ sinh": "Rửa tay hoặc máy rửa bát"
+        },
+        "Xẻng lật có rãnh": {
+          "Loại sản phẩm": "Xẻng lật",
+          "Kiểu dáng": "Có rãnh thoát dầu",
+          "Công dụng": "Lật trứng, cá",
+          "Vệ sinh": "Rửa tay"
+        },
+        "Kệ gia vị": {
+          "Loại sản phẩm": "Kệ",
+          "Kiểu dáng": "Nhiều tầng",
+          "Công dụng": "Sắp xếp lọ gia vị",
+          "Không gian": "Bếp"
+        },
+        "Bộ thìa inox": {
+          "Loại sản phẩm": "Thìa",
+          "Chất liệu": "Inox",
+          "Kiểu dáng": "Cán dày",
+          "Vệ sinh": "Rửa tay hoặc máy rửa bát"
+        },
+        "Khay bưng đồ": {
+          "Loại sản phẩm": "Khay",
+          "Bề mặt": "Chống trượt",
+          "Công dụng": "Phục vụ trà, bữa sáng",
+          "Vệ sinh": "Lau hoặc rửa tay"
+        },
+        "Cây cán bột gỗ": {
+          "Loại sản phẩm": "Cây cán bột",
+          "Chất liệu": "Gỗ",
+          "Công dụng": "Cán bột làm bánh",
+          "Vệ sinh": "Lau sạch, để khô"
+        },
+        "Dụng cụ gọt vỏ màu vàng": {
+          "Loại sản phẩm": "Dụng cụ gọt vỏ",
+          "Màu sắc": "Vàng",
+          "Công dụng": "Gọt rau củ",
+          "Lưu ý": "Lưỡi sắc, để xa tầm tay trẻ em"
+        }
+      }
+    },
+    "Thời trang nam": {
+      "common": {
+        "Đối tượng": "Nam",
+        "Tình trạng": "Mới 100%, nguyên tem mác",
+        "Đổi trả": "Đổi size, đổi mẫu trong 15 ngày"
+      },
+      "products": {
+        "Áo sơ mi caro xanh đen": {
+          "Loại sản phẩm": "Áo sơ mi",
+          "Màu sắc": "Xanh đen",
+          "Chất liệu": "Cotton",
+          "Họa tiết": "Caro",
+          "Dịp sử dụng": "Đi chơi, đi học",
+          "Giặt ủi": "Giặt máy nhẹ, ủi nhiệt vừa"
+        },
+        "Áo thun nam Gigabyte Aorus": {
+          "Loại sản phẩm": "Áo thun",
+          "Chất liệu": "Thun co giãn",
+          "Họa tiết": "In logo Aorus",
+          "Tay áo": "Ngắn tay",
+          "Dịp sử dụng": "Hằng ngày, chơi game",
+          "Giặt ủi": "Giặt mặt trái, không ủi lên hình in"
+        },
+        "Áo sơ mi nam kẻ ô": {
+          "Loại sản phẩm": "Áo sơ mi",
+          "Họa tiết": "Kẻ ô",
+          "Kiểu dáng": "Vừa người",
+          "Phối đồ": "Quần jean, kaki",
+          "Giặt ủi": "Giặt máy nhẹ, ủi nhiệt vừa"
+        },
+        "Áo sơ mi nam ngắn tay": {
+          "Loại sản phẩm": "Áo sơ mi",
+          "Tay áo": "Ngắn tay",
+          "Mùa": "Mùa hè",
+          "Tính năng": "Vải ít nhăn",
+          "Giặt ủi": "Giặt máy nhẹ"
+        },
+        "Áo sơ mi nam caro": {
+          "Loại sản phẩm": "Áo sơ mi",
+          "Họa tiết": "Caro",
+          "Phong cách": "Đường phố",
+          "Dịp sử dụng": "Đi làm, đi chơi",
+          "Giặt ủi": "Giặt máy nhẹ, ủi nhiệt vừa"
+        }
+      }
+    },
+    "Giày dép": {
+      "common": {
+        "Tình trạng": "Mới 100%, nguyên hộp",
+        "Bảo hành": "3 tháng (keo, đế)",
+        "Đổi trả": "Đổi size trong 15 ngày khi chưa sử dụng"
+      },
+      "products": {
+        "Giày Nike Air Jordan 1 đỏ đen": {
+          "Loại sản phẩm": "Sneaker",
+          "Đối tượng": "Nam",
+          "Cổ giày": "Cổ cao",
+          "Phong cách": "Bóng rổ, đường phố",
+          "Kiểu buộc": "Dây buộc",
+          "Vệ sinh": "Lau bằng khăn ẩm"
+        },
+        "Giày đinh bóng chày Nike": {
+          "Loại sản phẩm": "Giày đinh",
+          "Đối tượng": "Nam",
+          "Môn thể thao": "Bóng chày",
+          "Đế giày": "Đinh bám sân",
+          "Kiểu buộc": "Dây buộc"
+        },
+        "Giày Puma Future Rider": {
+          "Loại sản phẩm": "Sneaker",
+          "Đối tượng": "Nam",
+          "Phong cách": "Retro",
+          "Đế giày": "Đệm êm, nhẹ",
+          "Kiểu buộc": "Dây buộc"
+        },
+        "Giày thể thao Off White trắng đỏ": {
+          "Loại sản phẩm": "Sneaker",
+          "Đối tượng": "Nam",
+          "Màu sắc": "Trắng đỏ",
+          "Phong cách": "Streetwear",
+          "Kiểu buộc": "Dây buộc"
+        },
+        "Giày thể thao Off White đỏ": {
+          "Loại sản phẩm": "Sneaker",
+          "Đối tượng": "Nam",
+          "Màu sắc": "Đỏ",
+          "Cổ giày": "Cổ thấp",
+          "Kiểu buộc": "Dây buộc"
+        },
+        "Dép lê nữ đen nâu": {
+          "Loại sản phẩm": "Dép lê",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Đen nâu",
+          "Đế giày": "Đế mềm",
+          "Dịp sử dụng": "Trong nhà, dạo phố"
+        },
+        "Giày cao gót Calvin Klein": {
+          "Loại sản phẩm": "Giày cao gót",
+          "Đối tượng": "Nữ",
+          "Dịp sử dụng": "Công sở, dự tiệc",
+          "Phong cách": "Thanh lịch"
+        },
+        "Giày nữ màu vàng ánh kim": {
+          "Loại sản phẩm": "Giày nữ",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Vàng ánh kim",
+          "Dịp sử dụng": "Dạ tiệc",
+          "Bề mặt": "Ánh kim"
+        },
+        "Giày nữ Pampi": {
+          "Loại sản phẩm": "Giày nữ",
+          "Đối tượng": "Nữ",
+          "Đế giày": "Đế bằng",
+          "Dịp sử dụng": "Hằng ngày"
+        },
+        "Giày nữ màu đỏ": {
+          "Loại sản phẩm": "Giày nữ",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Đỏ",
+          "Tính năng": "Mềm, ôm chân",
+          "Dịp sử dụng": "Đi chơi, dự tiệc"
+        }
+      }
+    },
+    "Đồng hồ thời trang": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "24 tháng (bộ máy)",
+        "Đổi trả": "7 ngày nếu lỗi sản xuất"
+      },
+      "products": {
+        "Đồng hồ nam dây da nâu": {
+          "Đối tượng": "Nam",
+          "Chất liệu dây": "Da",
+          "Màu dây": "Nâu",
+          "Kiểu mặt số": "Kim, dễ đọc",
+          "Phong cách": "Lịch lãm"
+        },
+        "Đồng hồ Longines Master Collection": {
+          "Đối tượng": "Nam",
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Chất liệu vỏ": "Thép không gỉ",
+          "Mặt kính": "Sapphire",
+          "Phong cách": "Cổ điển"
+        },
+        "Đồng hồ Rolex Cellini Date mặt đen": {
+          "Đối tượng": "Nam",
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Đường kính mặt": "39 mm",
+          "Mặt kính": "Sapphire",
+          "Chất liệu dây": "Da",
+          "Tính năng": "Lịch ngày",
+          "Chống nước": "50 m"
+        },
+        "Đồng hồ Rolex Cellini Moonphase": {
+          "Đối tượng": "Nam",
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Đường kính mặt": "39 mm",
+          "Mặt kính": "Sapphire",
+          "Chất liệu dây": "Da",
+          "Tính năng": "Lịch tuần trăng",
+          "Chống nước": "50 m"
+        },
+        "Đồng hồ Rolex Datejust": {
+          "Đối tượng": "Nam",
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Mặt kính": "Sapphire",
+          "Tính năng": "Lịch ngày",
+          "Chất liệu dây": "Kim loại",
+          "Chống nước": "100 m"
+        },
+        "Đồng hồ Rolex Submariner": {
+          "Đối tượng": "Nam",
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Mặt kính": "Sapphire",
+          "Vành bezel": "Xoay một chiều",
+          "Chất liệu dây": "Kim loại",
+          "Chống nước": "300 m",
+          "Phong cách": "Đồng hồ lặn"
+        },
+        "Đồng hồ IWC Ingenieur Automatic": {
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Chất liệu vỏ": "Thép không gỉ",
+          "Mặt kính": "Sapphire",
+          "Phong cách": "Kỹ thuật, thể thao"
+        },
+        "Đồng hồ nữ Rolex Cellini Moonphase": {
+          "Đối tượng": "Nữ",
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Mặt kính": "Sapphire",
+          "Chất liệu dây": "Da",
+          "Tính năng": "Lịch tuần trăng",
+          "Chống nước": "50 m"
+        },
+        "Đồng hồ nữ Rolex Datejust": {
+          "Đối tượng": "Nữ",
+          "Bộ máy": "Cơ tự động",
+          "Xuất xứ thương hiệu": "Thụy Sĩ",
+          "Mặt kính": "Sapphire",
+          "Tính năng": "Lịch ngày",
+          "Chất liệu dây": "Kim loại",
+          "Chống nước": "100 m"
+        },
+        "Đồng hồ nữ mạ vàng": {
+          "Đối tượng": "Nữ",
+          "Hoàn thiện": "Mạ vàng",
+          "Chất liệu dây": "Kim loại",
+          "Phong cách": "Sang trọng",
+          "Dịp sử dụng": "Dự tiệc, đi làm"
+        },
+        "Đồng hồ đeo tay nữ": {
+          "Đối tượng": "Nữ",
+          "Kiểu mặt số": "Tròn, nhỏ",
+          "Phong cách": "Nữ tính",
+          "Dịp sử dụng": "Hằng ngày"
+        }
+      }
+    },
+    "Thể thao": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "3 tháng",
+        "Đổi trả": "7 ngày nếu lỗi sản xuất"
+      },
+      "products": {
+        "Bóng bầu dục": {
+          "Môn thể thao": "Bóng bầu dục",
+          "Chất liệu": "Da tổng hợp",
+          "Bề mặt": "Bám tay",
+          "Nhu cầu sử dụng": "Tập luyện"
+        },
+        "Bóng chày": {
+          "Môn thể thao": "Bóng chày",
+          "Kỹ thuật may": "Khâu tay",
+          "Nhu cầu sử dụng": "Tập luyện, thi đấu phong trào"
+        },
+        "Găng tay bóng chày": {
+          "Môn thể thao": "Bóng chày",
+          "Chất liệu": "Da mềm",
+          "Công dụng": "Bắt bóng",
+          "Bảo quản": "Lau khô, thoa dầu dưỡng da"
+        },
+        "Bóng rổ": {
+          "Môn thể thao": "Bóng rổ",
+          "Chất liệu": "Da PU",
+          "Bề mặt": "Bám tay",
+          "Loại sân": "Trong nhà, ngoài trời"
+        },
+        "Vành rổ": {
+          "Môn thể thao": "Bóng rổ",
+          "Chất liệu": "Thép",
+          "Phụ kiện kèm theo": "Lưới",
+          "Lắp đặt": "Gắn tường, tự lắp tại nhà"
+        },
+        "Bóng cricket": {
+          "Môn thể thao": "Cricket",
+          "Chất liệu": "Da",
+          "Kỹ thuật may": "Khâu chắc chắn",
+          "Nhu cầu sử dụng": "Tập luyện, thi đấu phong trào"
+        },
+        "Gậy cricket": {
+          "Môn thể thao": "Cricket",
+          "Chất liệu": "Gỗ liễu",
+          "Đặc điểm": "Cân bằng tốt",
+          "Bảo quản": "Nơi khô ráo"
+        },
+        "Mũ bảo hiểm cricket": {
+          "Môn thể thao": "Cricket",
+          "Bảo vệ mặt": "Lưới",
+          "Lớp lót": "Êm",
+          "Công dụng": "Bảo vệ đầu và mặt"
+        },
+        "Bộ cọc wicket cricket": {
+          "Môn thể thao": "Cricket",
+          "Loại sản phẩm": "Cọc wicket",
+          "Nhu cầu sử dụng": "Sân tập"
+        },
+        "Quả cầu lông lông vũ": {
+          "Môn thể thao": "Cầu lông",
+          "Chất liệu": "Lông vũ",
+          "Nhu cầu sử dụng": "Tập luyện, thi đấu",
+          "Loại sân": "Trong nhà"
+        },
+        "Bóng đá": {
+          "Môn thể thao": "Bóng đá",
+          "Kích cỡ bóng": "Size 5",
+          "Kỹ thuật may": "Khâu máy",
+          "Loại sân": "Cỏ nhân tạo"
+        },
+        "Bóng golf": {
+          "Môn thể thao": "Golf",
+          "Đặc điểm": "Bay xa, dễ kiểm soát",
+          "Nhu cầu sử dụng": "Tập luyện, chơi trên sân"
+        },
+        "Gậy golf sắt": {
+          "Môn thể thao": "Golf",
+          "Loại sản phẩm": "Gậy sắt",
+          "Cán gậy": "Thép",
+          "Bảo quản": "Lau khô sau khi dùng"
+        },
+        "Gậy bóng chày kim loại": {
+          "Môn thể thao": "Bóng chày",
+          "Chất liệu": "Hợp kim",
+          "Đặc điểm": "Nhẹ, chắc chắn",
+          "Bảo quản": "Lau khô sau khi dùng"
+        },
+        "Bóng tennis": {
+          "Môn thể thao": "Tennis",
+          "Loại sân": "Sân cứng",
+          "Đặc điểm": "Nảy tốt, bền",
+          "Nhu cầu sử dụng": "Tập luyện"
+        },
+        "Vợt tennis": {
+          "Môn thể thao": "Tennis",
+          "Khung vợt": "Nhẹ",
+          "Đặc điểm": "Cân bằng lực và kiểm soát",
+          "Trình độ": "Người mới, trung bình"
+        },
+        "Bóng chuyền": {
+          "Môn thể thao": "Bóng chuyền",
+          "Chất liệu": "Da mềm",
+          "Đặc điểm": "Giảm đau tay",
+          "Nhu cầu sử dụng": "Tập luyện"
+        }
+      }
+    },
+    "Kính mắt": {
+      "common": {
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "6 tháng (gọng)",
+        "Đổi trả": "7 ngày nếu lỗi sản xuất"
+      },
+      "products": {
+        "Kính râm đen": {
+          "Loại sản phẩm": "Kính râm",
+          "Màu gọng": "Đen",
+          "Chống tia UV": "UV400",
+          "Đối tượng": "Unisex",
+          "Phong cách": "Cá tính"
+        },
+        "Kính râm cổ điển": {
+          "Loại sản phẩm": "Kính râm",
+          "Phong cách": "Cổ điển",
+          "Đối tượng": "Unisex",
+          "Phù hợp": "Nhiều khuôn mặt"
+        },
+        "Kính râm xanh đen": {
+          "Loại sản phẩm": "Kính râm",
+          "Màu gọng": "Xanh đen",
+          "Loại tròng": "Phân cực",
+          "Đối tượng": "Unisex",
+          "Phong cách": "Thời trang"
+        },
+        "Kính tiệc vui nhộn": {
+          "Loại sản phẩm": "Kính trang trí",
+          "Dịp sử dụng": "Tiệc, chụp ảnh",
+          "Đối tượng": "Unisex",
+          "Lưu ý": "Không thay kính chống nắng"
+        },
+        "Kính râm thời trang": {
+          "Loại sản phẩm": "Kính râm",
+          "Gọng kính": "Nhẹ",
+          "Đối tượng": "Unisex",
+          "Phong cách": "Thời trang"
+        }
+      }
+    },
+    "Thời trang nữ": {
+      "common": {
+        "Tình trạng": "Mới 100%, nguyên tem mác",
+        "Đổi trả": "Đổi size, đổi mẫu trong 15 ngày"
+      },
+      "products": {
+        "Đầm xanh dáng xòe": {
+          "Loại sản phẩm": "Đầm",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Xanh",
+          "Kiểu dáng": "Dáng xòe",
+          "Chất vải": "Nhẹ, thoáng",
+          "Dịp sử dụng": "Dạo phố"
+        },
+        "Đầm mùa hè bé gái": {
+          "Loại sản phẩm": "Đầm",
+          "Đối tượng": "Bé gái",
+          "Chất liệu": "Cotton",
+          "Mùa": "Mùa hè",
+          "Tính năng": "Thấm hút mồ hôi",
+          "Giặt ủi": "Giặt máy nhẹ"
+        },
+        "Đầm xám thanh lịch": {
+          "Loại sản phẩm": "Đầm",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Xám",
+          "Kiểu dáng": "Dáng suông",
+          "Dịp sử dụng": "Đi làm"
+        },
+        "Đầm ngắn dáng xòe": {
+          "Loại sản phẩm": "Đầm",
+          "Đối tượng": "Nữ",
+          "Kiểu dáng": "Dáng xòe, ngắn",
+          "Phối đồ": "Sneaker, sandal",
+          "Dịp sử dụng": "Đi chơi"
+        },
+        "Đầm kẻ caro tartan": {
+          "Loại sản phẩm": "Đầm",
+          "Đối tượng": "Nữ",
+          "Họa tiết": "Caro tartan",
+          "Phong cách": "Cổ điển Anh",
+          "Dịp sử dụng": "Đi học, dạo phố"
+        },
+        "Đầm dạ hội đen": {
+          "Loại sản phẩm": "Đầm dạ hội",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Đen",
+          "Kiểu dáng": "Dáng dài",
+          "Dịp sử dụng": "Tiệc tối",
+          "Giặt ủi": "Giặt khô"
+        },
+        "Áo corset da kèm chân váy": {
+          "Loại sản phẩm": "Set áo và chân váy",
+          "Đối tượng": "Nữ",
+          "Chất liệu áo": "Da",
+          "Phong cách": "Cá tính",
+          "Giặt ủi": "Lau bằng khăn ẩm, không giặt máy"
+        },
+        "Áo corset kèm chân váy đen": {
+          "Loại sản phẩm": "Set áo và chân váy",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Đen",
+          "Phong cách": "Quyến rũ",
+          "Dịp sử dụng": "Dự tiệc",
+          "Giặt ủi": "Giặt tay"
+        },
+        "Đầm Pea": {
+          "Loại sản phẩm": "Đầm",
+          "Đối tượng": "Nữ",
+          "Kiểu dáng": "Dáng suông",
+          "Dịp sử dụng": "Hằng ngày",
+          "Giặt ủi": "Giặt máy nhẹ"
+        },
+        "Bộ vest nữ Marni đỏ đen": {
+          "Loại sản phẩm": "Bộ vest",
+          "Đối tượng": "Nữ",
+          "Màu sắc": "Đỏ đen",
+          "Phong cách": "Quyền lực",
+          "Dịp sử dụng": "Công sở, sự kiện",
+          "Giặt ủi": "Giặt khô"
+        }
+      }
+    },
+    "Túi xách": {
+      "common": {
+        "Đối tượng": "Nữ",
+        "Tình trạng": "Mới 100%",
+        "Bảo hành": "6 tháng (khóa kéo, quai đeo)",
+        "Đổi trả": "7 ngày nếu lỗi sản xuất"
+      },
+      "products": {
+        "Túi xách nữ màu xanh": {
+          "Loại sản phẩm": "Túi xách tay",
+          "Tông màu": "Xanh",
+          "Ngăn chứa": "Nhiều ngăn",
+          "Dịp sử dụng": "Đi làm, đi chơi"
+        },
+        "Túi da nữ Heshe": {
+          "Loại sản phẩm": "Túi xách",
+          "Chất liệu": "Da thật",
+          "Phong cách": "Thanh lịch",
+          "Bảo quản": "Tránh nước, lau bằng khăn mềm"
+        },
+        "Túi xách nữ Prada": {
+          "Loại sản phẩm": "Túi xách tay",
+          "Phong cách": "Tinh giản, sang trọng",
+          "Dịp sử dụng": "Công sở, dự tiệc",
+          "Bảo quản": "Để trong túi vải khi không dùng"
+        },
+        "Balo da PU màu trắng": {
+          "Loại sản phẩm": "Balo",
+          "Chất liệu": "Da PU",
+          "Tông màu": "Trắng",
+          "Ngăn chứa": "Vừa laptop 13 inch",
+          "Bảo quản": "Lau bằng khăn ẩm"
+        },
+        "Túi xách nữ màu đen": {
+          "Loại sản phẩm": "Túi xách",
+          "Tông màu": "Đen",
+          "Phong cách": "Thanh lịch",
+          "Dịp sử dụng": "Hằng ngày"
+        }
+      }
+    },
+    "Trang sức": {
+      "common": {
+        "Đối tượng": "Nữ",
+        "Tình trạng": "Mới 100%",
+        "Bảo quản": "Tránh nước hoa, hóa chất",
+        "Bảo hành": "6 tháng (lớp mạ)",
+        "Đổi trả": "7 ngày nếu lỗi sản xuất"
+      },
+      "products": {
+        "Bông tai pha lê xanh lá": {
+          "Loại sản phẩm": "Bông tai",
+          "Mặt đá": "Pha lê",
+          "Tông màu": "Xanh lá",
+          "Dịp sử dụng": "Dự tiệc"
+        },
+        "Bông tai oval xanh lá": {
+          "Loại sản phẩm": "Bông tai",
+          "Kiểu dáng": "Mặt oval",
+          "Tông màu": "Xanh lá",
+          "Phong cách": "Thanh lịch"
+        },
+        "Bông tai nhiệt đới": {
+          "Loại sản phẩm": "Bông tai",
+          "Họa tiết": "Nhiệt đới",
+          "Mùa": "Mùa hè",
+          "Phong cách": "Rực rỡ"
+        }
+      }
+    }
+  },
+  "editions": {
+    "kèm ốp lưng và cường lực": {
+      "Phụ kiện kèm theo": "Ốp lưng, kính cường lực"
+    },
+    "kèm balo và chuột": {
+      "Phụ kiện kèm theo": "Balo chống sốc, chuột không dây"
+    },
+    "kèm bao da bàn phím": {
+      "Phụ kiện kèm theo": "Bao da kèm bàn phím"
+    },
+    "kèm hộp đựng chống sốc": {
+      "Phụ kiện kèm theo": "Hộp đựng chống sốc"
+    },
+    "kèm dây thể thao": {
+      "Phụ kiện kèm theo": "Dây đeo thể thao"
+    },
+    "- Bản LTE": {
+      "Kết nối": "Wi-Fi, 4G"
+    },
+    "- Bản dây thép": {
+      "Chất liệu dây": "Thép không gỉ"
+    },
+    "- Dây kim loại": {
+      "Chất liệu dây": "Kim loại",
+      "Màu dây": ""
+    },
+    "- Tròng phân cực": {
+      "Loại tròng": "Phân cực"
+    },
+    "- Gọng kim loại": {
+      "Chất liệu gọng": "Kim loại"
+    },
+    "- Bản dài tay": {
+      "Tay áo": "Dài tay"
+    },
+    "- Form rộng": {
+      "Kiểu dáng": "Form rộng"
+    },
+    "- Bộ sưu tập Thu Đông": {
+      "Mùa": "Thu Đông"
+    },
+    "- Bộ sưu tập Xuân Hè": {
+      "Mùa": "Xuân Hè"
+    },
+    "- Phối màu mới": {
+      "Màu sắc": ""
+    },
+    "- Mẫu mini": {
+      "Kích thước túi": "Mini"
+    },
+    "- Bộ quà tặng": {
+      "Phụ kiện kèm theo": "Hộp quà, thiệp chúc mừng"
+    },
+    "Set quà Nước hoa": {
+      "Phụ kiện kèm theo": "Sữa dưỡng thể cùng mùi hương"
+    },
+    "Set quà tặng": {
+      "Phụ kiện kèm theo": "Túi đựng"
+    },
+    "Combo tập luyện": {
+      "Phụ kiện kèm theo": "Túi đựng"
+    }
+  }
+}

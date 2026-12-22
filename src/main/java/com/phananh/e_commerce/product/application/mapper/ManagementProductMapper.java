@@ -11,6 +11,8 @@ import com.phananh.e_commerce.product.domain.model.VariantImage;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -83,9 +85,11 @@ public interface ManagementProductMapper {
         if (attributes == null) {
             return Set.of();
         }
+        // Same order on every request
         return attributes.stream()
                 .map(this::toManagementAttributeResponse)
-                .collect(Collectors.toSet());
+                .sorted(Comparator.comparing(ProductVariantResponseForManagement.Attribute::getAttributeId, Comparator.nullsLast(Comparator.naturalOrder())))
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     @Mapping(target = "variantId", source = "id")

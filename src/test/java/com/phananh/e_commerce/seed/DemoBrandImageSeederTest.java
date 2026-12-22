@@ -6,8 +6,6 @@ import org.springframework.boot.DefaultApplicationArguments;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName("Demo brand images")
@@ -26,8 +24,8 @@ class DemoBrandImageSeederTest {
         seeder.run(new DefaultApplicationArguments());
         seeder.run(new DefaultApplicationArguments());
 
-        assertEquals(java.util.Arrays.asList("/brands/apple.svg", "first.webp", "mine.png", null),
+        assertEquals(java.util.Arrays.asList(DemoBrandImageSeeder.logoUrl("Apple"), "first.webp", "mine.png", null),
                 jdbc.queryForList("SELECT image_url FROM brands ORDER BY id", String.class));
-        assertEquals(List.of("/brands/dior.svg"), List.of(DemoBrandImageSeeder.logoUrl("Dior")));
+        assertEquals("https://res.cloudinary.com/dc3gsivt6/image/upload/brand/demo-dior.svg", DemoBrandImageSeeder.logoUrl("Dior"));
     }
 }

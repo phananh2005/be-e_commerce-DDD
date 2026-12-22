@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * Seeds demo banners: visible, upcoming, expired and disabled. Images are in the frontend's {@code public/banners}.
+ * Seeds demo banners: visible, upcoming, expired and disabled. Images are on Cloudinary.
  *
  * <p>Runs only with {@code app.seed.demo.enabled=true}, after {@link DemoDataSeeder} (links point to its
  * categories). A banner whose image is already used by another one is skipped.
@@ -28,6 +28,8 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 @Order(Ordered.LOWEST_PRECEDENCE)
 public class DemoBannerSeeder implements ApplicationRunner {
+
+    private static final String IMAGE_BASE_URL = "https://res.cloudinary.com/dc3gsivt6/image/upload/banner/demo-";
 
     private final DemoSeedProperties props;
     private final SpringDataBannerRepository bannerRepository;
@@ -68,6 +70,6 @@ public class DemoBannerSeeder implements ApplicationRunner {
     }
 
     private static Banner banner(String title, String image, String link, int order, LocalDateTime start, LocalDateTime end) {
-        return Banner.create(title, "/banners/" + image + ".webp", link, order, start, end);
+        return Banner.create(title, IMAGE_BASE_URL + image + ".webp", link, order, start, end);
     }
 }

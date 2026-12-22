@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Gives brands without an image their logo (from the frontend's {@code public/brands}, taken from Simple Icons)
+ * Gives brands without an image their logo (on Cloudinary, taken from Simple Icons)
  * or, when there is no logo for them, the picture of their first product.
  *
  * <p>Runs only with {@code app.seed.demo.enabled=true}, after {@link DemoDataSeeder}. Existing images are kept.
@@ -28,6 +28,7 @@ public class DemoBrandImageSeeder implements ApplicationRunner {
     static final List<String> LOGOS = List.of(
             "Apple", "Samsung", "ASUS", "Huawei", "Lenovo", "Dell", "Amazon", "Beats", "Nike", "Puma", "Dior");
 
+    private static final String LOGO_BASE_URL = "https://res.cloudinary.com/dc3gsivt6/image/upload/brand/demo-";
     private static final String NO_IMAGE = "(image_url IS NULL OR image_url = '')";
 
     private final DemoSeedProperties props;
@@ -51,6 +52,6 @@ public class DemoBrandImageSeeder implements ApplicationRunner {
     }
 
     static String logoUrl(String brand) {
-        return "/brands/" + brand.toLowerCase(Locale.ROOT) + ".svg";
+        return LOGO_BASE_URL + brand.toLowerCase(Locale.ROOT) + ".svg";
     }
 }

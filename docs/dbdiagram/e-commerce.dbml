@@ -215,6 +215,54 @@ Enum voucher_type {
   FIXED
 }
 
+Table chat_conversations {
+  id bigint [pk, increment]
+  uuid binary(16) [not null, unique]
+  customer_id bigint [not null, unique]
+  last_message_id bigint [not null, default: 0]
+  current_product_id bigint
+  customer_last_read_message_id bigint [not null, default: 0]
+  staff_last_read_message_id bigint [not null, default: 0]
+}
+
+Table chat_messages {
+  id bigint [pk, increment]
+  uuid binary(16) [not null, unique]
+  conversation_id bigint [not null]
+  sender chat_sender [not null]
+  content text [not null]
+  product_id bigint
+  created_by varchar(100)
+  created_at datetime
+  modified_by varchar(100)
+  modified_at datetime
+}
+
+Enum chat_sender {
+  CUSTOMER
+  STAFF
+}
+
+Table banners {
+  id bigint [pk, increment]
+  uuid binary(16) [not null, unique]
+  title varchar(150) [not null]
+  image_url varchar(500) [not null]
+  link_url varchar(500)
+  display_order int [not null, default: 0]
+  start_at datetime [not null]
+  end_at datetime
+  is_enabled boolean [not null, default: true]
+  created_by varchar(100)
+  created_at datetime
+  modified_by varchar(100)
+  modified_at datetime
+}
+
+Ref: chat_conversations.customer_id - users.id
+Ref: chat_conversations.current_product_id > products.id
+Ref: chat_messages.conversation_id > chat_conversations.id
+Ref: chat_messages.product_id > products.id
 Ref: voucher_usages.voucher_id > vouchers.id
 Ref: voucher_usages.user_id > users.id
 Ref: voucher_usages.order_id - orders.id

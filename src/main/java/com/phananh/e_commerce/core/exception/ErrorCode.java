@@ -52,6 +52,9 @@ public enum ErrorCode {
      VOUCHER_USED_UP(400, "Voucher has been used up", HttpStatus.BAD_REQUEST),
      VOUCHER_USER_LIMIT_REACHED(400, "You have used this voucher the maximum number of times", HttpStatus.BAD_REQUEST),
      VOUCHER_MIN_ORDER_NOT_MET(400, "Order does not reach the minimum value for this voucher", HttpStatus.BAD_REQUEST),
+     CONVERSATION_NOT_FOUND(404, "Conversation not found", HttpStatus.NOT_FOUND),
+     CHAT_MESSAGE_NOT_FOUND(404, "Chat message not found", HttpStatus.NOT_FOUND),
+     BANNER_NOT_FOUND(404, "Banner not found", HttpStatus.NOT_FOUND),
 
       // Server errors (5xx)
     INTERNAL_SERVER_ERROR(500, "Internal server error", HttpStatus.INTERNAL_SERVER_ERROR),

@@ -39,7 +39,8 @@ public class SecurityConfig {
             "/cart-item/**",
             "/orders/**",
             "/reviews/**",
-            "/vouchers/**"
+            "/vouchers/**",
+            "/chat/**"
     };
 
     private final String[] PUBLIC_ENDPOINTS = {
@@ -94,7 +95,7 @@ public class SecurityConfig {
         return new JwtAuthenticationToken(jwt, extractAuthorities(jwt), jwt.getSubject());
     }
 
-    private Collection<? extends GrantedAuthority> extractAuthorities(Jwt jwt) {
+    public static Collection<? extends GrantedAuthority> extractAuthorities(Jwt jwt) {
         String roles = jwt.getClaimAsString("roles");
         if (roles == null || roles.isBlank()) return List.of();
         return Arrays.stream(roles.trim().split("\\s+"))

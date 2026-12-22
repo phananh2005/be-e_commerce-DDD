@@ -131,6 +131,11 @@ public class AuthenticationServiceImpl implements AuthenticationService {
             if (pendingReqObj != null) {
                 RegisterRequest pendingReq = objectMapper.convertValue(pendingReqObj, RegisterRequest.class);
 
+                // The OTP proves ownership of request.phoneNumber only, so it must be the number being registered.
+                if (!request.getPhoneNumber().equals(pendingReq.getPhoneNumber())) {
+                    throw new AppException(ErrorCode.PHONE_NUMBER_MISMATCH);
+                }
+
                 if (springDataUserRepository.existsByCredentialsUsername(pendingReq.getUsername())) {
                     throw new AppException(ErrorCode.USERNAME_ALREADY_EXISTS);
                 }

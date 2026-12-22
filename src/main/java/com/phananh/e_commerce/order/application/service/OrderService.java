@@ -23,7 +23,7 @@ public interface OrderService {
     List<OrderRevenuePeriodProjection> getRevenueReport(LocalDateTime fromDate, LocalDateTime toDate, String groupBy);
     Page<ManagementOrderResponse> getAllOrders(OrderFilterRequest orderFilterRequest);
 
-    OrderPreviewDetailResponse previewOrder(List<OrderPreviewRequest> orderPreviewRequest);
+    OrderPreviewDetailResponse previewOrder(List<OrderPreviewRequest> orderPreviewRequest, String voucherCode);
 
     void checkout(CheckoutRequest checkoutRequest);
 

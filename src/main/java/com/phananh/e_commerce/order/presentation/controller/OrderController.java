@@ -29,8 +29,10 @@ public class OrderController {
 
     @Operation(summary = "Xem trước đơn hàng", description = "Xem trước thông tin và giá tiền trước khi thanh toán")
     @PostMapping("/preview")
-    public ResponseEntity<ApiResponse<OrderPreviewDetailResponse>> previewOrder(@RequestBody @Valid List<OrderPreviewRequest> orderPreviewRequest) {
-        OrderPreviewDetailResponse response = orderService.previewOrder(orderPreviewRequest);
+    public ResponseEntity<ApiResponse<OrderPreviewDetailResponse>> previewOrder(
+            @RequestBody @Valid List<OrderPreviewRequest> orderPreviewRequest,
+            @RequestParam(required = false) String voucherCode) {
+        OrderPreviewDetailResponse response = orderService.previewOrder(orderPreviewRequest, voucherCode);
         return ResponseEntity.ok(ApiResponse.<OrderPreviewDetailResponse>builder()
                 .result(response)
                 .message("Preview order successfully")

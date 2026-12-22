@@ -45,6 +45,13 @@ public enum ErrorCode {
      REVIEW_NOT_FOUND(404, "Review not found", HttpStatus.NOT_FOUND),
      REVIEW_ALREADY_EXISTS(409, "You have already reviewed this product", HttpStatus.CONFLICT),
      REVIEW_NOT_ALLOWED(403, "You can only review products from your delivered orders", HttpStatus.FORBIDDEN),
+     INVALID_ORDER_STATUS_TRANSITION(409, "Order status cannot be changed this way", HttpStatus.CONFLICT),
+     VOUCHER_NOT_FOUND(404, "Voucher not found", HttpStatus.NOT_FOUND),
+     VOUCHER_CODE_ALREADY_EXISTS(409, "Voucher code already exists", HttpStatus.CONFLICT),
+     VOUCHER_NOT_ACTIVE(400, "Voucher is not active", HttpStatus.BAD_REQUEST),
+     VOUCHER_USED_UP(400, "Voucher has been used up", HttpStatus.BAD_REQUEST),
+     VOUCHER_USER_LIMIT_REACHED(400, "You have used this voucher the maximum number of times", HttpStatus.BAD_REQUEST),
+     VOUCHER_MIN_ORDER_NOT_MET(400, "Order does not reach the minimum value for this voucher", HttpStatus.BAD_REQUEST),
 
       // Server errors (5xx)
     INTERNAL_SERVER_ERROR(500, "Internal server error", HttpStatus.INTERNAL_SERVER_ERROR),

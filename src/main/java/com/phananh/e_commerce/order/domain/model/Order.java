@@ -74,6 +74,13 @@ public class Order extends BaseEntity{
     @Column(name = "cancellation_reason", columnDefinition = "TEXT")
     private String cancellationReason;
 
+    @Column(name = "voucher_code", length = 50)
+    private String voucherCode;
+
+    @Column(name = "discount_amount", precision = 19, scale = 2, nullable = false)
+    @Builder.Default
+    private BigDecimal discountAmount = BigDecimal.ZERO;
+
     public static Order createFirst(OrderCreateCommand command) {
         if(command == null) throw new IllegalArgumentException("Command must not be null");
         if(NumberUtils.isNullOrNegative(command.getUserId())) throw new IllegalArgumentException("User id must be a positive number");
@@ -107,13 +114,36 @@ public class Order extends BaseEntity{
 
     public void updateStatusWithReason(OrderStatus status, String cancellationReason) {
         if (status == null) throw new IllegalArgumentException("Status must not be null");
-        this.status = status;
+        if (!this.status.canTransitionTo(status)) {
+            throw new IllegalStateException("Cannot change order status from " + this.status + " to " + status);
+        }
         if ((status == OrderStatus.CANCELLED || status == OrderStatus.RETURNED) && StringUtils.isBlank(cancellationReason)) {
             throw new IllegalArgumentException("Cancellation reason must not be null or empty for CANCELLED or RETURNED status");
+        }
+        this.status = status;
+        if (status == OrderStatus.DELIVERED && !isPaid) {
+            // COD: the courier collects the money on delivery
+            this.isPaid = true;
+            this.paymentDate = LocalDateTime.now();
         }
         if (status == OrderStatus.CANCELLED || status == OrderStatus.RETURNED) {
             this.cancellationReason = cancellationReason;
         }
+    }
+
+    public void applyVoucher(String voucherCode, BigDecimal discountAmount) {
+        if (StringUtils.isBlank(voucherCode)) throw new IllegalArgumentException("Voucher code must not be blank");
+        if (NumberUtils.isNullOrNegative(discountAmount) || discountAmount.compareTo(totalPrice) > 0) {
+            throw new IllegalArgumentException("Discount must be between 0 and the total price");
+        }
+        this.voucherCode = voucherCode;
+        this.discountAmount = discountAmount;
+    }
+
+    /** What the customer pays: items + shipping - discount. {@code totalPrice} is the items only. */
+    public BigDecimal getPayableAmount() {
+        BigDecimal shipping = shippingFee == null ? BigDecimal.ZERO : shippingFee;
+        return totalPrice.add(shipping).subtract(discountAmount);
     }
 
     public void addOrderItems(Set<OrderItem> items) {

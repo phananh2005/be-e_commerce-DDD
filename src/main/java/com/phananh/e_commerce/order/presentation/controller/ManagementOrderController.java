@@ -44,7 +44,7 @@ public class ManagementOrderController {
                 .build());
     }
 
-@Operation(summary = "Cập nhật trạng thái đơn hàng", description = "Cập nhật trạng thái xử lý của đơn hàng. Khi status là CANCELLED hoặc RETURNED thì phải nhập cancellationReason.")
+@Operation(summary = "Cập nhật trạng thái đơn hàng", description = "Cập nhật trạng thái xử lý của đơn hàng theo luồng PENDING → CONFIRMED → SHIPPING → DELIVERED; hủy được ở PENDING/CONFIRMED, trả hàng được ở SHIPPING/DELIVERED. Khi status là CANCELLED hoặc RETURNED thì phải nhập cancellationReason.")
     @PatchMapping("/{orderUuid}")
     public ResponseEntity<?> updateOrderStatus(@PathVariable String orderUuid, @RequestBody OrderStatusUpdateRequest request) {
         orderService.updateOrderStatus(orderUuid, request.getStatus(), request.getCancellationReason());

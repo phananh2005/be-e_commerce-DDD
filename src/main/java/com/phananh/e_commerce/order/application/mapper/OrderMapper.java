@@ -94,6 +94,9 @@ public interface OrderMapper {
     @Mapping(target = "paymentMethods", ignore = true)
     @Mapping(target = "shippingFee", ignore = true)
     @Mapping(target = "totalPrice", ignore = true)
+    @Mapping(target = "discountAmount", ignore = true)
+    @Mapping(target = "voucherCode", ignore = true)
+    @Mapping(target = "payableAmount", ignore = true)
     @Mapping(target = "items", ignore = true)
     OrderPreviewDetailResponse toOrderPreviewDetailResponse(UserInfoResponse userInfo);
 

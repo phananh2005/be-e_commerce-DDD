@@ -35,6 +35,9 @@ public class CheckoutRequest {
     @NotNull(message = "Shipping fee is required")
     private BigDecimal shippingFee;
 
+    /** Optional. The discount is always computed by the server. */
+    private String voucherCode;
+
     @Valid
     @NotEmpty(message = "Items are required")
     private List<Item> items;

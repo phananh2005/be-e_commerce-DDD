@@ -15,6 +15,10 @@ public class OrderSummaryResponse {
     private Long id;
     private String orderUuid;
     private BigDecimal totalPrice;
+    private BigDecimal discountAmount;
+    private String voucherCode;
+    /** items + shipping - discount */
+    private BigDecimal payableAmount;
     private String status;
     private List<Item> items;
 

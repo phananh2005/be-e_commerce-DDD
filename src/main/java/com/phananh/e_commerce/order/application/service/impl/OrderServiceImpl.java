@@ -29,6 +29,8 @@ import com.phananh.e_commerce.product.application.service.ProductInternalService
 import com.phananh.e_commerce.product.application.service.ManagementProductService;
 import com.phananh.e_commerce.product.application.dto.response.internal.ProductInfoResponse;
 import com.phananh.e_commerce.usermanagement.application.service.UserService;
+import com.phananh.e_commerce.voucher.application.dto.response.VoucherDiscount;
+import com.phananh.e_commerce.voucher.application.service.VoucherService;
 import com.phananh.e_commerce.core.exception.AppException;
 import com.phananh.e_commerce.core.exception.ErrorCode;
 import com.phananh.e_commerce.core.util.SecurityUtils;
@@ -61,6 +63,7 @@ public class OrderServiceImpl implements OrderService {
     ProductInternalService productService;
     ManagementProductService managementProductService;
     UserService userService;
+    VoucherService voucherService;
     OrderMapper orderMapper;
 
     @Override
@@ -137,7 +140,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional(readOnly = true)
-    public OrderPreviewDetailResponse previewOrder(List<OrderPreviewRequest> orderPreviewRequest) {
+    public OrderPreviewDetailResponse previewOrder(List<OrderPreviewRequest> orderPreviewRequest, String voucherCode) {
         if (ListUtils.isNullOrEmpty(orderPreviewRequest)) {
             throw new AppException(ErrorCode.INVALID_REQUEST);
         }
@@ -163,6 +166,14 @@ public class OrderServiceImpl implements OrderService {
         OrderPreviewDetailResponse response = orderMapper.toOrderPreviewDetailResponse(userInfo);
         response.setShippingFee(BigDecimal.ZERO);
         response.setTotalPrice(total);
+        response.setDiscountAmount(BigDecimal.ZERO);
+        if (!StringUtils.isBlank(voucherCode)) {
+            Long userId = userService.getIdByUserName(SecurityUtils.getCurrentUserName());
+            VoucherDiscount voucher = voucherService.quote(voucherCode, userId, total);
+            response.setVoucherCode(voucher.code());
+            response.setDiscountAmount(voucher.discountAmount());
+        }
+        response.setPayableAmount(total.add(response.getShippingFee()).subtract(response.getDiscountAmount()));
         response.setItems(items);
         response.setPaymentMethods(Arrays.asList(PaymentMethod.values()));
 
@@ -231,6 +242,12 @@ public class OrderServiceImpl implements OrderService {
         order.updateShippingFee(checkoutRequest.getShippingFee());
         order.addOrderItems(itemsToSave);
         orderRepository.save(order);
+
+        if (!StringUtils.isBlank(checkoutRequest.getVoucherCode())) {
+            // Needs the order id, so it runs after the insert. A rejected voucher rolls the whole checkout back.
+            VoucherDiscount voucher = voucherService.redeem(checkoutRequest.getVoucherCode(), userId, order.getId(), total);
+            order.applyVoucher(voucher.code(), voucher.discountAmount());
+        }
 
         if (!cartItemsToRemove.isEmpty()) {
             cartItemRepository.deleteAll(cartItemsToRemove);
@@ -311,28 +328,32 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional
     public void updateOrderStatus(String orderUuid, String status, String cancellationReason) {
-        Order order = orderRepository.findByUuid(UUID.fromString(orderUuid))
+        Order order = orderRepository.findByUuidForUpdate(UUID.fromString(orderUuid))
                 .orElseThrow(() -> new AppException(ErrorCode.ORDER_NOT_FOUND));
 
-        OrderStatus oldStatus = order.getStatus();
         OrderStatus newStatus;
         try {
             newStatus = OrderStatus.valueOf(status);
             order.updateStatusWithReason(newStatus, cancellationReason);
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalStateException e) {
+            throw new AppException(ErrorCode.INVALID_ORDER_STATUS_TRANSITION);
+        } catch (IllegalArgumentException | NullPointerException e) {
             throw new AppException(ErrorCode.INVALID_REQUEST);
         }
 
-        boolean wasCancelledOrReturned = (oldStatus == OrderStatus.CANCELLED || oldStatus == OrderStatus.RETURNED);
+        // CANCELLED and RETURNED are final, so stock and the voucher are given back at most once.
         boolean isCancelledOrReturned = (newStatus == OrderStatus.CANCELLED || newStatus == OrderStatus.RETURNED);
 
-        if (!wasCancelledOrReturned && isCancelledOrReturned) {
+        if (isCancelledOrReturned) {
             List<OrderItem> orderItems = orderItemRepository.findByOrder_Id(order.getId());
             for (OrderItem item : orderItems) {
                 ProductInfoResponse productInfo = productService.getProductInfoByVariantId(item.getVariantId());
                 int newStock = productInfo.getStockQuantity() + item.getQuantity();
                 managementProductService.updateVariantStock(item.getVariantId(), newStock);
             }
+        }
+        if (newStatus == OrderStatus.CANCELLED) {
+            voucherService.release(order.getId());
         }
 
         orderRepository.save(order);

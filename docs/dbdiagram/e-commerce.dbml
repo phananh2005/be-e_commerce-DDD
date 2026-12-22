@@ -164,6 +164,8 @@ Table orders {
   payment_method payment_method [not null]
   is_paid boolean [not null, default: false]
   payment_date datetime
+  voucher_code varchar(50)
+  discount_amount decimal(19,2) [not null, default: 0]
   created_by varchar(100)
   created_at datetime
   modified_by varchar(100)
@@ -178,6 +180,44 @@ Table order_items {
   price decimal(19,2) [not null]
 }
 
+Table vouchers {
+  id bigint [pk, increment]
+  uuid binary(16) [not null, unique]
+  code varchar(50) [not null, unique]
+  description varchar(255)
+  type voucher_type [not null]
+  value decimal(19,2) [not null]
+  max_discount decimal(19,2)
+  min_order_value decimal(19,2) [not null, default: 0]
+  usage_limit int [not null]
+  used_count int [not null, default: 0]
+  per_user_limit int [not null, default: 1]
+  start_at datetime [not null]
+  end_at datetime [not null]
+  is_enabled boolean [not null, default: true]
+  created_by varchar(100)
+  created_at datetime
+  modified_by varchar(100)
+  modified_at datetime
+}
+
+Table voucher_usages {
+  id bigint [pk, increment]
+  voucher_id bigint [not null]
+  user_id bigint [not null]
+  order_id bigint [not null, unique]
+  discount_amount decimal(19,2) [not null]
+  used_at datetime [not null]
+}
+
+Enum voucher_type {
+  PERCENT
+  FIXED
+}
+
+Ref: voucher_usages.voucher_id > vouchers.id
+Ref: voucher_usages.user_id > users.id
+Ref: voucher_usages.order_id - orders.id
 Ref: user_roles.user_id > users.id
 Ref: user_roles.role_id > roles.id
 Ref: products.category_id > categories.id

@@ -6,7 +6,18 @@ public enum OrderStatus {
     SHIPPING,    // Đang giao hàng (Đã giao cho đơn vị vận chuyển)
     DELIVERED,   // Đã giao hàng thành công
     CANCELLED,   // Đã hủy (Bởi khách hoặc bởi Shop)
-    RETURNED     // Trả hàng/Hoàn tiền
+    RETURNED;    // Trả hàng/Hoàn tiền
+
+    /** Các bước chuyển hợp lệ. CANCELLED và RETURNED là trạng thái cuối. */
+    public boolean canTransitionTo(OrderStatus next) {
+        return switch (this) {
+            case PENDING -> next == CONFIRMED || next == CANCELLED;
+            case CONFIRMED -> next == SHIPPING || next == CANCELLED;
+            case SHIPPING -> next == DELIVERED || next == RETURNED;
+            case DELIVERED -> next == RETURNED;
+            case CANCELLED, RETURNED -> false;
+        };
+    }
 }
 
 

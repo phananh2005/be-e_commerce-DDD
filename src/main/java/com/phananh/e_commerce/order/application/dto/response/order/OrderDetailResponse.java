@@ -31,6 +31,10 @@ public class OrderDetailResponse {
     private BigDecimal shippingFee;
     private String status;
     private BigDecimal totalPrice;
+    private BigDecimal discountAmount;
+    private String voucherCode;
+    /** items + shipping - discount */
+    private BigDecimal payableAmount;
     private String cancellationReason;
     private List<Item> items;
 

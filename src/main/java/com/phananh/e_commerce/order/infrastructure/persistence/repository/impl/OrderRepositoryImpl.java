@@ -43,6 +43,11 @@ public class OrderRepositoryImpl implements OrderRepository {
     }
 
     @Override
+    public Optional<Order> findByUuidForUpdate(UUID uuid) {
+        return springDataOrderRepository.findByUuidForUpdate(uuid);
+    }
+
+    @Override
     public List<Order> findByUserId(Long userId) {
         return springDataOrderRepository.findByUserId(userId);
     }

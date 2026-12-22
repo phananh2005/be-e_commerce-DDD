@@ -16,6 +16,10 @@ public class OrderPreviewDetailResponse {
     private String shippingAddress;
     private BigDecimal shippingFee;
     private BigDecimal totalPrice;
+    private BigDecimal discountAmount;
+    private String voucherCode;
+    /** items + shipping - discount */
+    private BigDecimal payableAmount;
     private List<Item> items;
 
     @Data

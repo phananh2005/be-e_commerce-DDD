@@ -25,6 +25,10 @@ public class ManagementOrderResponse {
     private String userUuid;
     private String username;
     private BigDecimal totalPrice;
+    private BigDecimal discountAmount;
+    private String voucherCode;
+    /** items + shipping - discount */
+    private BigDecimal payableAmount;
     private String status;
     private LocalDateTime createdAt;
     private LocalDateTime modifiedAt;

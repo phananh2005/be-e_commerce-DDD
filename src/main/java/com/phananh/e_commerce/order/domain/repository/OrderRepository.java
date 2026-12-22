@@ -19,6 +19,8 @@ public interface OrderRepository {
     Order save(Order order);
     Optional<Order> findById(Long id);
     Optional<Order> findByUuid(UUID uuid);
+    /** Locks the row until the transaction ends, so a status change runs once at a time per order. */
+    Optional<Order> findByUuidForUpdate(UUID uuid);
     List<Order> findByUserId(Long userId);
     Page<Order> findAll(Pageable pageable);
     Page<Order> getListOrdersBySearch(OrderSearchQuery orderSearchQuery);

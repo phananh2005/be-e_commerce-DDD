@@ -38,7 +38,7 @@ public interface SpringDataChatConversationRepository extends JpaRepository<Chat
     // Message ids grow over time, so ordering by the last id is ordering by the last activity.
     @Query(value = """
             select new com.phananh.e_commerce.chat.application.dto.response.ConversationSummaryResponse(
-                c.uuid, u.uuid, u.credentials.username, u.info.fullName,
+                c.uuid, u.uuid, u.credentials.username, u.info.fullName, u.avatarUrl,
                 m.content, m.sender, m.createdAt,
                 (select count(x) from ChatMessage x
                  where x.conversationId = c.id and x.sender = 'CUSTOMER' and x.id > c.staffLastReadMessageId))

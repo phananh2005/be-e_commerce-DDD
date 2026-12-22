@@ -53,9 +53,9 @@ public class ManagementBrandController {
     }
 
     @Operation(summary = "Cập nhật trạng thái thương hiệu", description = "Kích hoạt hoặc vô hiệu hóa thương hiệu sản phẩm")
-    @PatchMapping("/{brandId}/{status}")
-    public ResponseEntity<?> updateBrandStatus(@PathVariable Long brandId, @PathVariable String status) {
-        brandService.updateBrandStatus(brandId, status);
+    @PatchMapping("/{brandUuid}/{status}")
+    public ResponseEntity<?> updateBrandStatus(@PathVariable String brandUuid, @PathVariable String status) {
+        brandService.updateBrandStatus(brandUuid, status);
         return ResponseEntity.noContent().build();
     }
 }

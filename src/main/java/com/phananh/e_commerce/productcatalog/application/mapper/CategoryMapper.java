@@ -8,7 +8,7 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface CategoryMapper {
 
-    @Mapping(target = "categoryId", source = "id")
+    @Mapping(target = "categoryUuid", source = "uuid")
     @Mapping(target = "categoryName", source = "name")
     @Mapping(target = "categoryDescription", source = "description")
     @Mapping(target = "imageUrl", source = "imageUrl")

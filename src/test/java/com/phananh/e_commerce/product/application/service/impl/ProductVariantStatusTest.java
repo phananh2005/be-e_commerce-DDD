@@ -10,6 +10,8 @@ import com.phananh.e_commerce.product.domain.repository.ProductRepository;
 import com.phananh.e_commerce.product.presentation.dto.request.management.ProductUpdateRequest;
 import com.phananh.e_commerce.product.presentation.dto.request.management.UpdateVariantStockQuantityAndPriceRequest;
 import org.junit.jupiter.api.BeforeEach;
+import com.phananh.e_commerce.productcatalog.application.service.BrandService;
+import com.phananh.e_commerce.productcatalog.application.service.CategoryService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -32,6 +34,12 @@ class ProductVariantStatusTest {
 
     @Mock
     private OrderItemRepository orderItemRepository;
+
+    @Mock
+    private BrandService brandService;
+
+    @Mock
+    private CategoryService categoryService;
 
     @InjectMocks
     private ManagementProductServiceImpl managementProductService;

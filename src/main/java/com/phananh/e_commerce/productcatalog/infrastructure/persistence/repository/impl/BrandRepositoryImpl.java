@@ -15,6 +15,7 @@ import com.phananh.e_commerce.productcatalog.infrastructure.persistence.specific
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
@@ -57,5 +58,10 @@ public class BrandRepositoryImpl implements BrandRepository {
     @Override
     public Optional<Brand> getById(Long brandId) {
         return springDataBrandRepository.findById(brandId);
+    }
+
+    @Override
+    public Optional<Brand> getByUuid(UUID uuid) {
+        return springDataBrandRepository.findByUuid(uuid);
     }
 }

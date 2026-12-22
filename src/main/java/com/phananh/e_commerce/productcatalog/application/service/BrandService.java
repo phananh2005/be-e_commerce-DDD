@@ -14,7 +14,7 @@ public interface BrandService {
 
     void updateBrand(BrandUpdateRequest request);
 
-    void updateBrandStatus(Long brandId, String status);
+    void updateBrandStatus(String brandUuid, String status);
 
     /**
      * Lấy tên brand từ brand ID
@@ -23,6 +23,16 @@ public interface BrandService {
      * @return Tên brand hoặc null nếu không tìm thấy
      */
     String getBrandNameById(Long brandId);
+
+    /** Null when brandId is null or unknown */
+    String getBrandUuidById(Long brandId);
+
+    /**
+     * Null when brandUuid is blank.
+     *
+     * @throws com.phananh.e_commerce.core.exception.AppException BRAND_NOT_FOUND
+     */
+    Long getBrandIdByUuid(String brandUuid);
 }
 
 

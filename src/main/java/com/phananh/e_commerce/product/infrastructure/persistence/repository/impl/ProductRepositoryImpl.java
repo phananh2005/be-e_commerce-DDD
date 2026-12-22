@@ -1,5 +1,6 @@
 package com.phananh.e_commerce.product.infrastructure.persistence.repository.impl;
 
+import com.phananh.e_commerce.product.application.dto.response.customer.BrandCategoryResponse;
 import com.phananh.e_commerce.product.application.dto.query.ProductSearchQuery;
 import com.phananh.e_commerce.product.application.dto.query.ManagementProductSearchQuery;
 import com.phananh.e_commerce.product.domain.model.*;
@@ -153,5 +154,9 @@ public class ProductRepositoryImpl implements ProductRepository {
     public int applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta) {
         return springDataProductRepository.applyRatingChange(productId, ratingSumDelta, reviewCountDelta);
     }
-}
 
+    @Override
+    public List<BrandCategoryResponse> getBrandCategoriesOnSale() {
+        return springDataProductRepository.findBrandCategoriesOnSale();
+    }
+}

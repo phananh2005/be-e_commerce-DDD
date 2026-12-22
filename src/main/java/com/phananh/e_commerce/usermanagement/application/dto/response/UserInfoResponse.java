@@ -13,6 +13,7 @@ public class UserInfoResponse {
     private String username;
     private String email;
     private String fullName;
+    private String avatarUrl;
     private String phoneNumber;
     private String address;
     private Set<RoleName> roles;

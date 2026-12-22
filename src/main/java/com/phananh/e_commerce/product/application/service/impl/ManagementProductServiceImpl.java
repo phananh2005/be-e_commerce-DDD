@@ -23,6 +23,8 @@ import com.phananh.e_commerce.product.presentation.dto.request.management.Manage
 import com.phananh.e_commerce.product.presentation.dto.request.management.ProductCreateRequest;
 import com.phananh.e_commerce.product.presentation.dto.request.management.ProductUpdateRequest;
 import com.phananh.e_commerce.product.presentation.dto.request.management.ProductVariantCreateRequest;
+import com.phananh.e_commerce.productcatalog.application.service.BrandService;
+import com.phananh.e_commerce.productcatalog.application.service.CategoryService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -36,6 +38,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
+import java.util.function.Function;
 
 @Service
 @RequiredArgsConstructor
@@ -46,6 +49,8 @@ public class ManagementProductServiceImpl implements ManagementProductService {
     ProductRepository productRepository;
     ManagementProductMapper managementProductMapper;
     CloudinaryService cloudinaryService;
+    BrandService brandService;
+    CategoryService categoryService;
 
     @Override
     @Transactional(readOnly = true)
@@ -59,8 +64,8 @@ public class ManagementProductServiceImpl implements ManagementProductService {
 
         ManagementProductSearchQuery query = ManagementProductSearchQuery.builder()
                 .productSearch(managementProductSearchRequest.getProductSearch() == null || managementProductSearchRequest.getProductSearch().isBlank() ? null : managementProductSearchRequest.getProductSearch().trim())
-                .categoryIds(managementProductSearchRequest.getCategoryIds())
-                .brandIds(managementProductSearchRequest.getBrandIds())
+                .categoryIds(toIds(managementProductSearchRequest.getCategoryUuids(), categoryService::getCategoryIdByUuid))
+                .brandIds(toIds(managementProductSearchRequest.getBrandUuids(), brandService::getBrandIdByUuid))
                 .status(managementProductSearchRequest.getStatus())
                 .pageable(pageable)
                 .build();
@@ -69,13 +74,20 @@ public class ManagementProductServiceImpl implements ManagementProductService {
                 .map(managementProductMapper::toManagementProductResponse);
     }
 
+    private static List<Long> toIds(List<String> uuids, Function<String, Long> toId) {
+        return uuids == null ? null : uuids.stream().map(toId).filter(Objects::nonNull).toList();
+    }
+
     @Override
     @Transactional(readOnly = true)
     public ProductDetailResponseForManagement getManagementProductById(String uuid) {
         Product product = productRepository.getProductByUuid(uuid).orElseThrow(
                 () -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 
-        return managementProductMapper.toManagementProductDetailResponse(product);
+        ProductDetailResponseForManagement response = managementProductMapper.toManagementProductDetailResponse(product);
+        response.setCategoryUuid(categoryService.getCategoryUuidById(product.getCategoryId()));
+        response.setBrandUuid(brandService.getBrandUuidById(product.getBrandId()));
+        return response;
     }
 
     @Override
@@ -126,8 +138,8 @@ public class ManagementProductServiceImpl implements ManagementProductService {
                 .name(request.getName())
                 .description(request.getDescription())
                 .avatarUrl(request.getProductAvatarUrl())
-                .categoryId(request.getCategoryId())
-                .brandId(request.getBrandId())
+                .categoryId(categoryService.getCategoryIdByUuid(request.getCategoryUuid()))
+                .brandId(brandService.getBrandIdByUuid(request.getBrandUuid()))
                 .productStatus(status)
                 .variants(variants)
                 .build();
@@ -213,8 +225,8 @@ public class ManagementProductServiceImpl implements ManagementProductService {
 
         product.updateName(productUpdateRequest.getName());
         product.updateDescription(productUpdateRequest.getDescription());
-        product.updateCategoryId(productUpdateRequest.getCategoryId());
-        product.updateBrandId(productUpdateRequest.getBrandId());
+        product.updateCategoryId(categoryService.getCategoryIdByUuid(productUpdateRequest.getCategoryUuid()));
+        product.updateBrandId(brandService.getBrandIdByUuid(productUpdateRequest.getBrandUuid()));
 
         // Update image handling using imageUrl semantics:
         // - imageUrl == null => keep existing image

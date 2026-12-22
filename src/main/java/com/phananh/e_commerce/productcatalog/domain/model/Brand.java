@@ -8,6 +8,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Entity
 @Table(name = "brands")
 @Builder
@@ -18,6 +20,9 @@ public class Brand extends BaseEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "uuid", columnDefinition = "BINARY(16)", unique = true, nullable = false, updatable = false)
+    private UUID uuid;
 
     @Column(nullable = false)
     private String name;
@@ -42,6 +47,7 @@ public class Brand extends BaseEntity{
             imageUrl = imageUrl.trim();
         }
         return Brand.builder()
+                .uuid(UUID.randomUUID())
                 .name(name.trim())
                 .description(description)
                 .imageUrl(imageUrl)

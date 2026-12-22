@@ -73,7 +73,8 @@ public class ProductReviewServiceImpl implements ProductReviewService {
                 sort);
 
         return productReviewRepository.findByProductId(productId, request.getRating(), pageable)
-                .map(review -> productReviewMapper.toResponse(review, userService.getUsernameByUserId(review.getUserId())));
+                .map(review -> productReviewMapper.toResponse(review,
+                        userService.getUsernameByUserId(review.getUserId()), userService.getAvatarUrlByUserId(review.getUserId())));
     }
 
     @Override
@@ -89,7 +90,7 @@ public class ProductReviewServiceImpl implements ProductReviewService {
         return MyProductReviewResponse.builder()
                 .hasDeliveredOrder(hasDeliveredOrder)
                 .canReview(hasDeliveredOrder && review.isEmpty())
-                .review(review.map(r -> productReviewMapper.toResponse(r, username)).orElse(null))
+                .review(review.map(r -> productReviewMapper.toResponse(r, username, userService.getAvatarUrlByUserId(userId))).orElse(null))
                 .build();
     }
 
@@ -137,7 +138,7 @@ public class ProductReviewServiceImpl implements ProductReviewService {
         }
 
         productInternalService.applyRatingChange(productId, review.getRating() - oldRating, 0);
-        return productReviewMapper.toResponse(review, username);
+        return productReviewMapper.toResponse(review, username, userService.getAvatarUrlByUserId(userId));
     }
 
     @Override

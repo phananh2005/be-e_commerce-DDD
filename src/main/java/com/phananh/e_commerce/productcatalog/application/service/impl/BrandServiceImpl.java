@@ -26,6 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -79,8 +80,7 @@ public class BrandServiceImpl implements BrandService {
     @Override
     @Transactional
     public void updateBrand(BrandUpdateRequest request) {
-        Brand brand = brandRepository.getById(request.getBrandId())
-                .orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+        Brand brand = getByUuid(request.getBrandUuid());
 
         // Update brand info
         brand.updateName(request.getName());
@@ -115,9 +115,8 @@ public class BrandServiceImpl implements BrandService {
 
     @Override
     @Transactional
-    public void updateBrandStatus(Long brandId, String status) {
-        Brand brand = brandRepository.getById(brandId)
-                .orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
+    public void updateBrandStatus(String brandUuid, String status) {
+        Brand brand = getByUuid(brandUuid);
 
         if (StringUtils.isBlank(status)) {
             throw new AppException(ErrorCode.INVALID_REQUEST);
@@ -138,6 +137,34 @@ public class BrandServiceImpl implements BrandService {
         return brandRepository.getById(brandId)
                 .map(Brand::getName)
                 .orElse(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getBrandUuidById(Long brandId) {
+        if (brandId == null) {
+            return null;
+        }
+        return brandRepository.getById(brandId)
+                .map(brand -> brand.getUuid().toString())
+                .orElse(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Long getBrandIdByUuid(String brandUuid) {
+        return StringUtils.isBlank(brandUuid) ? null : getByUuid(brandUuid).getId();
+    }
+
+    private Brand getByUuid(String brandUuid) {
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(brandUuid);
+        } catch (IllegalArgumentException e) {
+            throw new AppException(ErrorCode.BRAND_NOT_FOUND);
+        }
+        return brandRepository.getByUuid(uuid)
+                .orElseThrow(() -> new AppException(ErrorCode.BRAND_NOT_FOUND));
     }
 }
 

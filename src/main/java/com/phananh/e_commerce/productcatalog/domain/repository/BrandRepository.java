@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface BrandRepository {
     List<Brand> getListBrandActive();
@@ -14,4 +15,5 @@ public interface BrandRepository {
     void save(Brand brand);
     boolean existsByNameIgnoreCase(String name);
     Optional<Brand> getById(Long brandId);
+    Optional<Brand> getByUuid(UUID uuid);
 }

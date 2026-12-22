@@ -4,6 +4,7 @@ import com.phananh.e_commerce.core.exception.AppException;
 import com.phananh.e_commerce.core.exception.ErrorCode;
 import com.phananh.e_commerce.core.util.PageUtils;
 import com.phananh.e_commerce.core.util.StringUtils;
+import com.phananh.e_commerce.product.application.dto.response.customer.BrandCategoryResponse;
 import com.phananh.e_commerce.product.application.dto.response.customer.ProductDetailResponse;
 import com.phananh.e_commerce.product.application.dto.response.customer.ProductSummaryResponse;
 import com.phananh.e_commerce.product.application.mapper.CustomerProductMapper;
@@ -103,16 +104,18 @@ public class CustomerProductServiceImpl implements CustomerProductService {
             )));
         }
 
-        if (request.getCategoryId() != null) {
+        Long categoryId = categoryService.getCategoryIdByUuid(request.getCategoryUuid());
+        if (categoryId != null) {
             boolBuilder.filter(Query.of(q -> q.term(t -> t
                     .field("categoryId")
-                    .value(request.getCategoryId())
+                    .value(categoryId)
             )));
         }
-        if (request.getBrandId() != null) {
+        Long brandId = brandService.getBrandIdByUuid(request.getBrandUuid());
+        if (brandId != null) {
             boolBuilder.filter(Query.of(q -> q.term(t -> t
                     .field("brandId")
-                    .value(request.getBrandId())
+                    .value(brandId)
             )));
         }
         if (request.getMinPrice() != null || request.getMaxPrice() != null) {
@@ -163,6 +166,12 @@ public class CustomerProductServiceImpl implements CustomerProductService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<BrandCategoryResponse> getBrandCategoriesOnSale() {
+        return productRepository.getBrandCategoriesOnSale();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public ProductDetailResponse getProductById(String uuid) {
         Product product = productRepository.getProductByUuid(uuid).orElseThrow(
                 () -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
@@ -174,9 +183,11 @@ public class CustomerProductServiceImpl implements CustomerProductService {
         ProductDetailResponse response = customerProductMapper.toProductDetailResponse(product);
 
         if (product.getBrandId() != null) {
+            response.setBrandUuid(brandService.getBrandUuidById(product.getBrandId()));
             response.setBrandName(brandService.getBrandNameById(product.getBrandId()));
         }
         if (product.getCategoryId() != null) {
+            response.setCategoryUuid(categoryService.getCategoryUuidById(product.getCategoryId()));
             response.setCategoryName(categoryService.getCategoryNameById(product.getCategoryId()));
         }
 

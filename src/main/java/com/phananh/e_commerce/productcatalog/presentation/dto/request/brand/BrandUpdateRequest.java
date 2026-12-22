@@ -8,8 +8,8 @@ import lombok.Data;
 @Data
 public class BrandUpdateRequest {
 
-    @NotNull(message = "Brand id is required")
-    private Long brandId;
+    @NotNull(message = "Brand uuid is required")
+    private String brandUuid;
 
     @NotBlank(message = "Brand name is required")
     private String name;

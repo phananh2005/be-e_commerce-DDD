@@ -5,6 +5,8 @@ import com.phananh.e_commerce.core.util.StringUtils;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.UUID;
+
 @Entity
 @Table(name = "categories")
 @Builder
@@ -15,6 +17,9 @@ public class Category extends BaseEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "uuid", columnDefinition = "BINARY(16)", unique = true, nullable = false, updatable = false)
+    private UUID uuid;
 
     @Column(nullable = false, unique = true)
     private String name;
@@ -45,6 +50,7 @@ public class Category extends BaseEntity{
             imageUrl = imageUrl.trim();
         }
         return Category.builder()
+                .uuid(UUID.randomUUID())
                 .name(name.trim())
                 .description(description)
                 .imageUrl(imageUrl)

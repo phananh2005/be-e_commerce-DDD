@@ -32,6 +32,9 @@ public class User extends BaseEntity{
     @Embedded
     private UserInfo info;
 
+    @Column(name = "avatar_url", length = 500)
+    private String avatarUrl;
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "user_roles",

@@ -22,9 +22,9 @@ public class ProductDetailResponse{
     private String avatarUrl;
     private String productName;
     private String productDescription;
-    private Long brandId;
+    private String brandUuid;
     private String brandName;
-    private Long categoryId;
+    private String categoryUuid;
     private String categoryName;
     private BigDecimal minPrice;
     private BigDecimal maxPrice;

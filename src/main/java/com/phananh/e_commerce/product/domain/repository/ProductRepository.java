@@ -2,6 +2,7 @@ package com.phananh.e_commerce.product.domain.repository;
 
 import com.phananh.e_commerce.product.application.dto.query.ProductSearchQuery;
 import com.phananh.e_commerce.product.application.dto.query.ManagementProductSearchQuery;
+import com.phananh.e_commerce.product.application.dto.response.customer.BrandCategoryResponse;
 import com.phananh.e_commerce.product.domain.model.*;
 import org.springframework.data.domain.Page;
 
@@ -29,6 +30,9 @@ public interface ProductRepository {
     int applyRatingChange(Long productId, long ratingSumDelta, int reviewCountDelta);
 
     List<ProductVariant> getVariantsByIds(java.util.Collection<Long> variantIds);
+
+    /** Distinct pairs over products on sale */
+    List<BrandCategoryResponse> getBrandCategoriesOnSale();
 
     List<Product> getProductsByIds(java.util.Collection<Long> productIds);
 }

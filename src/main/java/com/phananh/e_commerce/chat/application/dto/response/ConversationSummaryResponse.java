@@ -11,6 +11,7 @@ public record ConversationSummaryResponse(
         UUID customerUuid,
         String username,
         String fullName,
+        String avatarUrl,
         String lastMessage,
         ChatSender lastSender,
         LocalDateTime lastMessageAt,

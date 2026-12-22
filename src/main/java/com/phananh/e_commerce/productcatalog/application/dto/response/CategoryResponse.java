@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Data
 @Builder
 public class CategoryResponse {
-    private Long categoryId;
+    private String categoryUuid;
     private String categoryName;
     private String categoryDescription;
     private String imageUrl;

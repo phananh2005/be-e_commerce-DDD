@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.Optional;
 import java.util.List;
+import java.util.UUID;
 
 public interface CategoryRepository {
     Page<Category> getAllBySearch(CategorySearchQuery categorySearchQuery);
@@ -14,4 +15,5 @@ public interface CategoryRepository {
     Category save(Category category);
     boolean existsByNameIgnoreCase(String name);
     Optional<Category> getById(Long categoryId);
+    Optional<Category> getByUuid(UUID uuid);
 }

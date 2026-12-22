@@ -14,5 +14,6 @@ public interface ProductReviewMapper {
     @Mapping(target = "createdAt", source = "review.createdAt")
     @Mapping(target = "modifiedAt", source = "review.modifiedAt")
     @Mapping(target = "reviewerName", source = "reviewerName")
-    ProductReviewResponse toResponse(ProductReview review, String reviewerName);
+    @Mapping(target = "reviewerAvatarUrl", source = "reviewerAvatarUrl")
+    ProductReviewResponse toResponse(ProductReview review, String reviewerName, String reviewerAvatarUrl);
 }

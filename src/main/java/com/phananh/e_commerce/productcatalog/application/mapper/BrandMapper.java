@@ -10,7 +10,7 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface BrandMapper {
 
-    @Mapping(target = "brandId", source = "id")
+    @Mapping(target = "brandUuid", source = "uuid")
     @Mapping(target = "brandName", source = "name")
     @Mapping(target = "brandDescription", source = "description")
     @Mapping(target = "brandImage", source = "imageUrl")

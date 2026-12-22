@@ -12,6 +12,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
@@ -50,7 +52,12 @@ public class CategoryRepositoryImpl implements CategoryRepository {
     }
 
     @Override
-    public java.util.Optional<Category> getById(Long categoryId) {
+    public Optional<Category> getById(Long categoryId) {
         return springDataCategoryRepository.findById(categoryId);
+    }
+
+    @Override
+    public Optional<Category> getByUuid(UUID uuid) {
+        return springDataCategoryRepository.findByUuid(uuid);
     }
 }

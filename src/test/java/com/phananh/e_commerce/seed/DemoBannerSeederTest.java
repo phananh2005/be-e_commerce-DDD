@@ -16,7 +16,7 @@ class DemoBannerSeederTest {
     @DisplayName("images are unique; the set covers visible, upcoming, expired and disabled")
     void banners() {
         LocalDateTime today = LocalDateTime.of(2026, 12, 22, 0, 0);
-        List<Banner> banners = DemoBannerSeeder.demoBanners(today, name -> "/?categoryId=1");
+        List<Banner> banners = DemoBannerSeeder.demoBanners(today, name -> "/?categoryUuid=x");
         assertEquals(banners.size(), banners.stream().map(Banner::getImageUrl).distinct().count());
         assertTrue(banners.stream().anyMatch(b -> b.getStartAt().isAfter(today)));
         assertTrue(banners.stream().anyMatch(b -> b.getEndAt() != null && b.getEndAt().isBefore(today)));

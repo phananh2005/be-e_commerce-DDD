@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Data
 @Builder
 public class BrandResponse {
-    private Long brandId;
+    private String brandUuid;
     private String brandName;
     private String brandDescription;
     private String brandImage;

@@ -10,6 +10,7 @@ public class ProductReviewResponse {
     private Integer rating;
     private String comment;
     private String reviewerName;
+    private String reviewerAvatarUrl;
     private LocalDateTime createdAt;
     private LocalDateTime modifiedAt;
 }

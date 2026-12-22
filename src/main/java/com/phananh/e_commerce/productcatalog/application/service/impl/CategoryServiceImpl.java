@@ -26,6 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -81,8 +82,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional
     public void updateCategory(CategoryUpdateRequest request) {
-        Category category = categoryRepository.getById(request.getCategoryId())
-                .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
+        Category category = getByUuid(request.getCategoryUuid());
 
         // Update category info (name and description)
         category.updateName(request.getCategoryName());
@@ -116,9 +116,8 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     @Transactional
-    public void updateCategoryStatus(Long categoryId, String status) {
-        Category category = categoryRepository.getById(categoryId)
-                .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
+    public void updateCategoryStatus(String categoryUuid, String status) {
+        Category category = getByUuid(categoryUuid);
 
         if (StringUtils.isBlank(status)) {
             throw new AppException(ErrorCode.INVALID_REQUEST);
@@ -139,6 +138,34 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryRepository.getById(categoryId)
                 .map(Category::getName)
                 .orElse(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getCategoryUuidById(Long categoryId) {
+        if (categoryId == null) {
+            return null;
+        }
+        return categoryRepository.getById(categoryId)
+                .map(category -> category.getUuid().toString())
+                .orElse(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Long getCategoryIdByUuid(String categoryUuid) {
+        return StringUtils.isBlank(categoryUuid) ? null : getByUuid(categoryUuid).getId();
+    }
+
+    private Category getByUuid(String categoryUuid) {
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(categoryUuid);
+        } catch (IllegalArgumentException e) {
+            throw new AppException(ErrorCode.CATEGORY_NOT_FOUND);
+        }
+        return categoryRepository.getByUuid(uuid)
+                .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
     }
 }
 

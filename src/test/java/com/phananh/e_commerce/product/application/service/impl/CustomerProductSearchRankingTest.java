@@ -5,6 +5,8 @@ import com.phananh.e_commerce.product.domain.document.ProductDocument;
 import com.phananh.e_commerce.product.presentation.dto.request.customer.CustomerProductSearchRequest;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.phananh.e_commerce.productcatalog.application.service.BrandService;
+import com.phananh.e_commerce.productcatalog.application.service.CategoryService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,6 +33,8 @@ class CustomerProductSearchRankingTest {
 
     @Mock ElasticsearchOperations elasticsearchOperations;
     @Mock CustomerProductMapper customerProductMapper;
+    @Mock BrandService brandService;
+    @Mock CategoryService categoryService;
 
     @InjectMocks CustomerProductServiceImpl service;
 
@@ -39,6 +43,10 @@ class CustomerProductSearchRankingTest {
         SearchHits<ProductDocument> hits = mock(SearchHits.class);
         when(hits.stream()).thenReturn(Stream.empty());
         when(elasticsearchOperations.search(any(Query.class), eq(ProductDocument.class))).thenReturn(hits);
+
+        // Mockito returns 0 for Long by default; no filter means null.
+        when(brandService.getBrandIdByUuid(null)).thenReturn(null);
+        when(categoryService.getCategoryIdByUuid(null)).thenReturn(null);
 
         CustomerProductSearchRequest request = new CustomerProductSearchRequest();
         request.setKeyword(keyword);

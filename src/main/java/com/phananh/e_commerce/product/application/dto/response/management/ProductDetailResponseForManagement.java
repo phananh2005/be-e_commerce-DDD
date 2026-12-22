@@ -15,8 +15,8 @@ public class ProductDetailResponseForManagement {
     private String description;
     private String avatarUrl;
     private String status;
-    private Long categoryId;
-    private Long brandId;
+    private String categoryUuid;
+    private String brandUuid;
     private String createdBy;
     private LocalDateTime createdAt;
     private String modifiedBy;

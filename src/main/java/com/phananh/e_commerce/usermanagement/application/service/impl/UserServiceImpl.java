@@ -149,6 +149,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
+    public String getAvatarUrlByUserId(Long userId) {
+        return userRepository.getById(userId).map(User::getAvatarUrl).orElse(null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public String getUuidByUserId(Long userId) {
         User user = userRepository.getById(userId)
                 .orElse(null);

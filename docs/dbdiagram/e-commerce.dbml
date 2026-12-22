@@ -34,6 +34,7 @@ enum payment_method {
 
 Table users {
   id bigint [pk, increment]
+  avatar_url varchar(500)
   username varchar(50) [not null, unique]
   password varchar [not null]
   email varchar(100) [unique]
@@ -55,6 +56,7 @@ Table user_roles {
 
 Table brands {
   id bigint [pk, increment]
+  uuid binary(16) [not null, unique]
   name varchar [not null]
   image_url varchar
   created_by varchar(100)
@@ -65,6 +67,7 @@ Table brands {
 
 Table categories {
   id bigint [pk, increment]
+  uuid binary(16) [not null, unique]
   name varchar [not null, unique]
   description text
   image_url varchar

@@ -17,6 +17,8 @@ public interface UserService {
     void changePassword(UserChangePasswordRequest userChangePasswordRequest);
     UserInfoResponseForManagement getUserInfo(String uuid);
     String getUsernameByUserId(Long userId);
+    /** Null when the user has no avatar */
+    String getAvatarUrlByUserId(Long userId);
     String getUuidByUserId(Long userId);
     Long getIdByUserName(String userName);
     Long getIdByUserUuid(String userUuid);

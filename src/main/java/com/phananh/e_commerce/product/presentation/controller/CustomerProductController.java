@@ -1,6 +1,7 @@
 package com.phananh.e_commerce.product.presentation.controller;
 
 import com.phananh.e_commerce.core.presentation.dto.response.ApiResponse;
+import com.phananh.e_commerce.product.application.dto.response.customer.BrandCategoryResponse;
 import com.phananh.e_commerce.product.application.dto.response.customer.ProductDetailResponse;
 import com.phananh.e_commerce.product.application.dto.response.customer.ProductSummaryResponse;
 import com.phananh.e_commerce.product.application.service.CustomerProductService;
@@ -38,6 +39,16 @@ public class CustomerProductController {
                 .result(productSummaryResponses)
                 .build();
         return ResponseEntity.ok(response);
+    }
+
+    @Operation(summary = "Cặp thương hiệu - danh mục có sản phẩm đang bán",
+            description = "Dùng để ẩn các lựa chọn lọc không có sản phẩm")
+    @GetMapping("/search/brand-categories")
+    public ResponseEntity<ApiResponse<List<BrandCategoryResponse>>> getBrandCategoriesOnSale() {
+        return ResponseEntity.ok(ApiResponse.<List<BrandCategoryResponse>>builder()
+                .message("Get brand categories successfully")
+                .result(customerProductService.getBrandCategoriesOnSale())
+                .build());
     }
 
     @Operation(summary = "Gợi ý sản phẩm tương tự",

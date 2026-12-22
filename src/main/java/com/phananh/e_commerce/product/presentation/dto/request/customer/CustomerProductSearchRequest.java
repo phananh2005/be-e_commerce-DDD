@@ -10,9 +10,9 @@ public class CustomerProductSearchRequest {
 
     private String keyword;
 
-    private Long categoryId;
+    private String categoryUuid;
 
-    private Long brandId;
+    private String brandUuid;
 
     @DecimalMin(value = "0.0", message = "Min price must be >= 0")
     private Double minPrice;

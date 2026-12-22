@@ -6,8 +6,8 @@ import lombok.Data;
 @Data
 public class CategoryUpdateRequest {
 
-    @NotNull(message = "Category id is required")
-    private Long categoryId;
+    @NotNull(message = "Category uuid is required")
+    private String categoryUuid;
 
     private String categoryName;
 

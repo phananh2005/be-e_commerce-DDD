@@ -19,6 +19,7 @@ public class UserSummaryForManagementResponse {
     private String username;
     private String email;
     private String fullName;
+    private String avatarUrl;
     private String phoneNumber;
     private Set<RoleName> roles;
     private Boolean isEnabled;

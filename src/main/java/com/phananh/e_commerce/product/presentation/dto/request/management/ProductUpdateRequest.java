@@ -26,9 +26,9 @@ public class ProductUpdateRequest {
 
     private String description;
 
-    private Long categoryId;
+    private String categoryUuid;
 
-    private Long brandId;
+    private String brandUuid;
 
     private String productAvatarUrl;
 

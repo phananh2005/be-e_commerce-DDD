@@ -47,8 +47,8 @@ public class DemoBannerSeeder implements ApplicationRunner {
 
     /** Null (not clickable) when the category does not exist. */
     private String categoryLink(String name) {
-        return jdbc.queryForList("SELECT id FROM categories WHERE name = ?", Long.class, name).stream()
-                .findFirst().map(id -> "/?categoryId=" + id).orElse(null);
+        return jdbc.queryForList("SELECT BIN_TO_UUID(uuid) FROM categories WHERE name = ?", String.class, name).stream()
+                .findFirst().map(uuid -> "/?categoryUuid=" + uuid).orElse(null);
     }
 
     static List<Banner> demoBanners(LocalDateTime today, Function<String, String> categoryLink) {

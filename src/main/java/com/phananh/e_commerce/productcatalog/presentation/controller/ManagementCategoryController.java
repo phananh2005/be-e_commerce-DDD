@@ -53,9 +53,9 @@ public class ManagementCategoryController {
     }
 
     @Operation(summary = "Cập nhật trạng thái danh mục", description = "Kích hoạt hoặc vô hiệu hóa danh mục sản phẩm")
-    @PatchMapping("/{categoryId}/{status}")
-    public ResponseEntity<?> updateCategoryStatus(@PathVariable Long categoryId, @PathVariable String status) {
-        categoryService.updateCategoryStatus(categoryId, status);
+    @PatchMapping("/{categoryUuid}/{status}")
+    public ResponseEntity<?> updateCategoryStatus(@PathVariable String categoryUuid, @PathVariable String status) {
+        categoryService.updateCategoryStatus(categoryUuid, status);
         return ResponseEntity.noContent().build();
     }
 }

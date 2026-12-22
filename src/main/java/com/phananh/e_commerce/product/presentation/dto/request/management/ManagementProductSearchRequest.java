@@ -11,9 +11,9 @@ public class ManagementProductSearchRequest {
 
     private String productSearch;
 
-    private List<Long> categoryIds;
+    private List<String> categoryUuids;
 
-    private List<Long> brandIds;
+    private List<String> brandUuids;
 
     private ProductStatus status;
 

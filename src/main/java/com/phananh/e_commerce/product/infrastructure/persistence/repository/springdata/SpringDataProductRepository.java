@@ -1,5 +1,6 @@
 package com.phananh.e_commerce.product.infrastructure.persistence.repository.springdata;
 
+import com.phananh.e_commerce.product.application.dto.response.customer.BrandCategoryResponse;
 import com.phananh.e_commerce.product.domain.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -33,6 +34,13 @@ public interface SpringDataProductRepository extends JpaRepository<Product, Long
     int applyRatingChange(@Param("productId") Long productId,
                           @Param("ratingSumDelta") long ratingSumDelta,
                           @Param("reviewCountDelta") int reviewCountDelta);
+
+    @Query("""
+            select distinct new com.phananh.e_commerce.product.application.dto.response.customer.BrandCategoryResponse(b.uuid, c.uuid)
+            from Product p
+            join Brand b on b.id = p.brandId
+            join Category c on c.id = p.categoryId
+            where p.status = 'ACTIVE'
+            """)
+    List<BrandCategoryResponse> findBrandCategoriesOnSale();
 }
-
-

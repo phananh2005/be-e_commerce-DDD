@@ -16,6 +16,8 @@ public interface SpringDataBannerRepository extends JpaRepository<Banner, Long> 
 
     Optional<Banner> findByUuid(UUID uuid);
 
+    boolean existsByImageUrl(String imageUrl);
+
     @Query("""
             select b from Banner b
             where b.isEnabled = true and b.startAt <= :now and (b.endAt is null or b.endAt > :now)

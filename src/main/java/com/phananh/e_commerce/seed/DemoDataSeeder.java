@@ -61,7 +61,7 @@ import java.util.stream.Collectors;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-@org.springframework.core.annotation.Order(Ordered.LOWEST_PRECEDENCE)
+@org.springframework.core.annotation.Order(Ordered.LOWEST_PRECEDENCE - 1)
 public class DemoDataSeeder implements ApplicationRunner {
 
     private static final String CATALOG_PATH = "seed/demo-catalog.json";

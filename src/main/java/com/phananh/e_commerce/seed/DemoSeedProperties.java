@@ -4,7 +4,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * Demo data seeding, off by default. Enable for one run with
- * {@code --app.seed.demo.enabled=true}; it is skipped when products already exist.
+ * {@code --app.seed.demo.enabled=true}; the catalog is skipped when products already exist,
+ * demo vouchers are added if their codes are missing.
  */
 @ConfigurationProperties(prefix = "app.seed.demo")
 public record DemoSeedProperties(boolean enabled,
